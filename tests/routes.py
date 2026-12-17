@@ -32,8 +32,14 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
     p.on('response',lambda r:problems.append(str(r.status)+' '+r.url) if r.status>=400 else None)
     p.goto(site)
     cards=p.locator('.grid a')
-    assert cards.count()==11
+    size_expected = cards.count()
+    catalog = json.loads((root/'tools.json').read_text())['tools']
+    assert size_expected == len(catalog) and size_expected >= 80
+    urls = cards.evaluate_all("nodes=>nodes.map(n=>n.getAttribute('href'))")
+    assert len(set(urls)) == size_expected
     names=cards.locator('h2').all_text_contents()
+    assert names==[item['name'] for item in catalog]
+    assert urls==[item['href'] for item in catalog]
     for width in (320,390,1280):
         p.set_viewport_size({'width':width,'height':850})
         assert p.evaluate('document.documentElement.scrollWidth')<=width
@@ -45,10 +51,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
     p.fill('#query','meal plan')
     assert p.locator('.card:visible h2').inner_text()=='This Week’s Food'
     p.press('#query','Escape')
-    assert p.locator('.card:visible').count()==11
+    assert p.locator('.card:visible').count()==size_expected
     p.fill('#query','no match possible')
     p.click('#clear')
-    assert p.locator('.card:visible').count()==11 and p.input_value('#query')==''
+    assert p.locator('.card:visible').count()==size_expected and p.input_value('#query')==''
     p.fill('#query','remove pauses')
     p.press('#query','Enter')
     p.wait_for_selector('#root > *')
@@ -56,12 +62,30 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
     p.goto(site)
     p.click('a[href="#privacy"]')
     assert p.locator('#privacy p').first.is_visible()
+    p.select_option('#category','Music')
+    assert p.locator('.card:visible').count()>=5
+    p.locator('.pin:visible').first.click()
+    p.select_option('#category','')
+    p.reload()
+    p.click('#saved-only')
+    assert p.locator('.card:visible').count()==1
+    p.locator('.pin:visible').first.click()
+    assert p.locator('.card:visible').count()==0
+    p.click('#clear')
+    assert p.locator('.card:visible').count()==size_expected
     for i,name in enumerate(names):
         try:
-            p.goto(site)
+            if p.url!=site and p.url!=site+'index.html': p.goto(site)
+            assert cards.nth(i).get_attribute('href') == urls[i], 'Unexpected catalog order'
             cards.nth(i).click()
             print('Open', name, flush=True)
-            if name not in ('Mic Check','Audio to Video','X Skin','X Live Desk'):
+            if urls[i].startswith('workshop.html#'):
+                p.wait_for_selector('#workspace > .panel:visible')
+                assert p.inner_text('#tool-heading')==name, p.inner_text('#tool-heading')
+                assert p.locator('#project summary').is_visible()
+                duplicate_ids=p.locator('[id]').evaluate_all('nodes=>nodes.map(n=>n.id).filter((id,i,ids)=>ids.indexOf(id)!==i)')
+                assert not duplicate_ids, duplicate_ids
+            elif name not in ('Mic Check','Audio to Video','X Skin','X Live Desk'):
                 p.wait_for_selector('#results' if name=='What Changed?' else '#root > *')
                 assert name in p.locator('body').inner_text()
             else:
@@ -152,4 +176,4 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
     server.shutdown()
 if problems:
     raise SystemExit('\n'.join(problems))
-print('All 11 routes opened. Search, navigation and extension archive passed. No external requests.')
+print(f'All {size_expected} routes opened. Search, navigation and extension archive passed. No external requests.')

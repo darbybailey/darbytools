@@ -41,7 +41,7 @@ class StaticPilot(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = unquote(urlparse(self.path).path)
-        if not re.fullmatch(r'/tools/(?:index\.html|style\.css|(?:shared|modules)/[\w-]+\.js)?', path):
+        if not re.fullmatch(r'/tools/(?:index\.html|projects\.js|style\.css|(?:shared|modules)/[\w-]+\.js)?', path):
             return self.send_error(403)
         self.path = path.removeprefix("/tools") or "/"
         if not (root_dir / self.path[1:]).resolve().is_relative_to(root_dir):
