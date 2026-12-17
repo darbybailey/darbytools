@@ -1,6 +1,6 @@
 from pathlib import Path
 import hashlib, json, tempfile, os
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 root=Path(__file__).resolve().parent
 with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     browser=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
@@ -12,7 +12,9 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     p.goto((root.parent/'public/what-changed/index.html').as_uri())
     def result():
         p.wait_for_selector('#results')
-        return p.evaluate('report.counts')
+        # Read the same totals a person sees, without evaluating page globals.
+        return {name: int(p.locator(f'#filters [data-filter="{name}"] b').inner_text())
+                for name in ('changed', 'new', 'missing', 'unchanged')}
     def export():
         with p.expect_download() as e:p.click('#download')
         return json.loads(Path(e.value.path()).read_text())
@@ -45,7 +47,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
         p.set_input_files('#file'+str(i),{'name':'test.csv','mimeType':'text/csv','buffer':buf})
     upload(0,a)
     upload(1,b)
-    p.wait_for_function("document.getElementById('compare').disabled===false")
+    expect(p.locator("#compare")).to_be_enabled()
     p.select_option('#key','ID')
     p.click('#compare')
     assert result()['changed']==1

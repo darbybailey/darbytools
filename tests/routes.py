@@ -33,19 +33,35 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
     p.goto(site)
     cards=p.locator('.grid a')
     assert cards.count()==11
-    names=cards.locator('h3').all_text_contents()
+    names=cards.locator('h2').all_text_contents()
     for width in (320,390,1280):
         p.set_viewport_size({'width':width,'height':850})
         assert p.evaluate('document.documentElement.scrollWidth')<=width
     p.fill('#query','CSV')
     assert p.locator('.grid a:visible').count()==2
     p.fill('#query','')
+    assert p.locator('h1').inner_text()=='Darby Tools'
+    assert p.locator('body').evaluate("e=>getComputedStyle(e).backgroundColor")=='rgb(11, 14, 28)'
+    p.fill('#query','meal plan')
+    assert p.locator('.card:visible h2').inner_text()=='This Week’s Food'
+    p.press('#query','Escape')
+    assert p.locator('.card:visible').count()==11
+    p.fill('#query','no match possible')
+    p.click('#clear')
+    assert p.locator('.card:visible').count()==11 and p.input_value('#query')==''
+    p.fill('#query','remove pauses')
+    p.press('#query','Enter')
+    p.wait_for_selector('#root > *')
+    assert 'Trim the Silence' in p.inner_text('#title')
+    p.goto(site)
+    p.click('a[href="#privacy"]')
+    assert p.locator('#privacy p').first.is_visible()
     for i,name in enumerate(names):
         try:
             p.goto(site)
             cards.nth(i).click()
             print('Open', name, flush=True)
-            if i<7:
+            if name not in ('Mic Check','Audio to Video','X Skin','X Live Desk'):
                 p.wait_for_selector('#results' if name=='What Changed?' else '#root > *')
                 assert name in p.locator('body').inner_text()
             else:
@@ -89,9 +105,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
                     with p.expect_download() as ev:
                         p.locator('a[download]').first.click()
                     assert Path(ev.value.path()).read_bytes()==(root/'creators/downloads/DarbyTools_X_Skin.zip').read_bytes()
-                for width in (390,1280):
-                    p.set_viewport_size({'width':width,'height':900})
-                    assert p.evaluate('document.documentElement.scrollWidth')<=width,(width,p.evaluate('document.documentElement.scrollWidth'))
+            assert p.locator('header a').first.inner_text().strip()=='Darby Tools'
+            assert p.locator('body').evaluate("e=>getComputedStyle(e).backgroundColor")=='rgb(11, 14, 28)'
+            for width in (320,390,1280):
+                p.set_viewport_size({'width':width,'height':900})
+                assert p.evaluate('document.documentElement.scrollWidth')<=width,('Page overflow',name,width)
             p.locator('header a').first.click()
             p.wait_for_selector('.grid a')
         except Exception as exc:
@@ -99,6 +117,32 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
     p.goto(site+'audio-to-video/')
     p.get_by_text('Check browser export without choosing a personal file',exact=True).wait_for()
     assert p.inner_text('#pname')=='Audio to Video'
+    # Drop generated files on the public controls. No recording hardware needed.
+    p.wait_for_selector('.av-drop')
+    def drop(which,kind):
+        p.locator('.av-drop').nth(which).evaluate("""(zone,kind)=>{
+            const transfer = new DataTransfer();
+            const contents = kind==='image/png'
+                ? Uint8Array.from(atob(document.querySelector('canvas').toDataURL().split(',')[1]),c=>c.charCodeAt(0))
+                : kind==='audio/wav' ? DarbyAVCore.testWav(1) : 'test';
+            const name = kind==='image/png'?'cover.png':kind==='audio/wav'?'clip.wav':'wrong.txt';
+            transfer.items.add(new File([contents],name,{type:kind}));
+            for(const type of ['dragover','drop']){
+                const e=new DragEvent(type,{bubbles:true,cancelable:true,dataTransfer:transfer});
+                if(zone.dispatchEvent(e))throw Error('Default navigation was not prevented');
+            }
+        }""",kind)
+    drop(0,'text/plain')
+    p.get_by_text('Choose an audio file such as',exact=False).wait_for()
+    drop(0,'audio/wav')
+    p.get_by_text('clip.wav',exact=False).wait_for()
+    assert p.locator('audio').is_visible()
+    drop(1,'image/png')
+    p.get_by_text('cover.png',exact=True).wait_for()
+    assert not p.locator('.av-check input').last.is_checked()
+    p.get_by_text('Use a solid background',exact=True).click()
+    assert not p.get_by_text('cover.png',exact=True).count()
+    print('Audio and artwork drop targets passed')
     p.click('header a[href="#home"]')
     p.locator('#home').wait_for()
     p.locator('a[href="#mic-check"]').first.click()
