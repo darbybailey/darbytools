@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><meta name="referrer" content="no-referrer"><title>What Changed? · DarbyTools</title>
+<style>
+:root{--ink:#153937;--dim:#546760;--teal:#0f655c;--paper:#f8f7f0;--line:#d1d9d1;--rust:#a63e19;--white:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.55 Arial,sans-serif;background:var(--paper)}
+main,header,footer{width:min(1130px,92%);margin:auto}
+header,footer,.bar,.tools,.example,.inline,.action,.title,.tags{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+header,footer,.bar,.tools,.title,.action{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:20px 0}
+.brand{font-size:22px;letter-spacing:-1px;font-weight:760;display:flex;align-items:center;gap:9px}
+.label,.privacy,.badge,.number,footer{font:12px/1.5 ui-monospace,monospace;letter-spacing:.045em}
+.label,.privacy,.number,.badge{text-transform:uppercase;font-weight:600}
+.label{color:var(--rust)}
+.privacy{color:var(--teal);display:flex;align-items:center;gap:8px}
+.title{padding:32px 0 27px;align-items:end}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.07}
+h1{font-size:clamp(45px,6vw,78px)}h1 em{font-style:normal;color:var(--rust)}
+h2{font-size:34px}
+.title p{max-width:390px;color:var(--dim);font-size:16px;margin-bottom:4px}
+button,.upload,select,input[type=text],textarea{font:inherit;border-radius:8px;color:var(--ink);border:1px solid #b0bfb7;background:var(--white)}
+button,.upload{font-weight:620;font-size:14px;cursor:pointer;padding:9px 14px;line-height:1.4}
+button:hover,.upload:hover,button[aria-pressed=true]{background:#e2eee7;border-color:var(--teal)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,.upload:focus-within{outline:3px solid #d76b37;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--ink);color:white;padding:12px 23px;border:1px solid var(--ink)}
+.primary:hover{background:var(--teal)}
+.ghost{color:var(--teal);background:transparent;border-color:transparent}
+.tools{border-top:1px solid var(--line);padding:14px 0}
+.example{gap:6px}.example .label{margin-right:8px}
+.example button{border-radius:22px;padding:7px 13px;background:transparent;border:1px solid transparent;font-size:13px}
+.example button[aria-pressed=true],.example button:hover{background:#e3ece3;border-color:#b8cbc0}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.side{background:var(--white);border:1px solid var(--line);padding:19px 20px;border-radius:13px;min-width:0}
+.bar{gap:8px;margin-bottom:12px}
+.side .inline{gap:8px}
+.number{background:#e6efe7;padding:5px 8px;border-radius:5px;color:var(--teal)}
+.side+.side .number{background:#fae6d7;color:var(--rust)}
+input[type=text]{font-size:15px;padding:7px 9px;width:172px;font-weight:570;max-width:100%}
+.upload{position:relative;overflow:hidden;color:var(--teal);background:#fffefa;padding:8px 11px;font-size:13px;display:flex;gap:7px;align-items:center}
+.upload input{position:absolute;width:100%;height:100%;left:0;top:0;opacity:0;cursor:pointer}
+textarea{font:13px/1.65 ui-monospace,monospace;width:100%;display:block;padding:13px 15px;resize:vertical;height:138px;white-space:pre;overflow:auto;background:#fcfcf7;border-color:#dae1d8;tab-size:2}
+.meta{margin-top:8px;font-size:12px;color:var(--dim);overflow-wrap:anywhere}
+.action{margin:17px 0 10px}
+.action .inline{gap:12px}
+.action label{font-weight:650;font-size:14px}
+select{padding:10px 34px 10px 12px;max-width:220px;font-size:14px}
+small,details{font-size:13px;color:var(--dim)}
+details{padding:8px 0 16px;max-width:900px}
+summary{cursor:pointer;color:var(--teal);font-weight:620}
+details p{margin-top:10px}
+#results{margin:11px 0 26px;padding-top:25px;border-top:1px solid var(--line)}
+#context{overflow-wrap:anywhere;margin-bottom:6px}
+.tags{gap:9px;margin:20px 0 14px}
+.tags button{display:flex;align-items:baseline;gap:12px;padding:10px 15px;font-size:14px;flex:1;justify-content:space-between}
+.tags b{font:25px Georgia,serif}
+.tags button[aria-pressed=true]{color:white;background:var(--teal)}
+.row{display:grid;grid-template-columns:110px minmax(130px,1fr) 3.5fr;align-items:start;gap:15px;padding:17px 14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.row:first-child{border-top:1px solid var(--line)}
+.badge{display:inline-block;padding:3px 7px;color:var(--rust);background:#fae6d7;border-radius:4px;justify-self:start}
+.new{color:#105e4f;background:#dbece2}.missing{color:#714618;background:#f6e8bd}.unchanged{color:#4b6159;background:#e5eae6}
+.field{display:grid;grid-template-columns:1fr 3fr;gap:9px}
+.field+.field{margin-top:7px}
+.key{color:var(--dim);font-size:13px;padding-top:2px}
+.val{white-space:pre-wrap}
+.before{color:#854125}.after{font-weight:650;color:var(--teal)}
+.arrow{padding:0 10px;color:var(--dim)}
+#paging{margin-top:15px}
+#error{padding:13px 16px;background:#f9e7dd;color:#863616;border-radius:7px;overflow-wrap:anywhere}
+#message:empty{display:none}#message{font-size:14px;color:var(--dim);padding:8px 0 12px}
+footer{color:var(--dim);margin-top:32px;padding:18px 0;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:800px){
+.sides{grid-template-columns:1fr}.title{padding:25px 0 20px}.title p{max-width:none;font-size:15px}
+.row{grid-template-columns:100px 1fr;padding:16px 0;gap:10px}.fields{grid-column:1/-1}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tags button{padding:8px;gap:4px}
+.example .label{width:100%}.action small{width:100%}.side{padding:14px}
+}
+@media(max-width:520px){
+.privacy{font-size:10px}.brand{font-size:19px}
+header{padding:14px 0;gap:8px}
+.tools{gap:2px}.example button{padding:7px 9px;font-size:12px}
+input[type=text]{width:137px;font-size:16px}
+.side .bar{gap:8px}.upload{font-size:12px;padding:9px}.number{font-size:11px}
+textarea{height:114px;padding:9px;font-size:12px}.inline{gap:8px}
+.action .primary{width:100%}select{max-width:160px}
+.tags{grid-template-columns:repeat(2,1fr)}.tags button:first-child{grid-column:span 2}.tags button{padding:9px 11px}
+.title p{font-size:14px}.field{grid-template-columns:1fr 2.4fr}
+footer{gap:2px}h2{font-size:31px}
+}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html" style="color:inherit;text-decoration:none" class="brand" aria-label="DarbyTools home"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 3h11a14 14 0 0 1 0 28H4L14 17Z" fill="#0f655c"/><path d="M14 3 23 17 14 31 6 17Z" fill="#df713d"/><circle cx="14" cy="17" r="3.6" fill="#fffefa"/></svg>DarbyTools</a>
+<div class="privacy"><svg aria-hidden="true" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65"><rect x="3" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a4 4 0 1 1 8 0v3"/></svg>Works offline</div>
+</header>
+<main>
+<div class="title"><h1>What Changed<em>?</em></h1><p>Match two lists by a shared ID. See which details changed, which rows appeared and which are missing.</p></div>
+<div class="tools"><div class="example"><span class="label">Fictional examples</span><button data-sample="0">Household</button><button data-sample="1">Business offers</button><button data-sample="2">Public notices</button></div><button class="ghost" id="clear">Clear both lists</button></div>
+<div class="sides" id="sides"></div>
+<div class="action"><div class="inline"><label for="key">Match rows by</label><select id="key"></select><small>Use an ID that stays the same in both lists.</small></div><button class="primary" id="compare">Compare lists &nbsp; →</button></div>
+<details><summary>CSV format, matching and privacy</summary>
+<p>Paste a comma-separated table or choose a UTF-8 CSV for each side. The first row must contain the same unique column names on both sides. Columns and rows can change order. Quote fields containing commas, double quotes or line breaks. Double an embedded quote. Empty lines are ignored.</p>
+<p>Up to 1 MiB, 3,000 data rows, 50 columns and 100,000 data cells per list. Header names are limited to 100 characters. A header-only table is allowed. IDs are case-sensitive, retain leading zeros and ignore outer spaces. Empty or duplicate IDs stop the comparison. Values are compared as text including spaces. Line endings are normalized for comparison.</p>
+<p>The labels identify the two snapshots. You choose their order. File hashes use the original bytes, including any UTF-8 byte order mark. Edited or pasted text is hashed as UTF-8 with browser line endings. A hash identifies the input and cannot verify the source.</p>
+<p>This page reads the lists in memory and makes no network requests. The JSON download includes the labels, column names, record IDs, both hashes and the compared content, including unchanged fields. Treat the download as private. Clear both lists before leaving a shared device. Loading an example replaces both lists.</p>
+</details>
+<div role="alert" id="error" hidden></div>
+<p id="message" role="status"></p>
+<section id="results" hidden>
+<div class="bar"><div><div id="context" class="label"></div><h2>Comparison</h2></div><button id="download">Download JSON &nbsp; ↓</button></div>
+<div id="filters" class="tags" aria-label="Filter by status"></div>
+<small>Missing means the ID is absent from the second list. It may have been omitted or renamed.</small>
+<div id="rows"></div>
+<div id="paging" class="bar"><button id="prev">Previous</button><small id="page"></small><button id="next">Next</button></div>
+</section>
+</main>
+<footer><span>DarbyTools &nbsp; / &nbsp; Local comparison</span><span>CSV in · JSON out</span></footer>
+<script>
+'use strict'
+const get=id=>document.getElementById(id)
+const samples=[
+['Mon 8 Jun','Mon 15 Jun',
+'ID,Activity,Day,Time,Place\nA1,Art club,Tue,4 pm,Room 2\nB2,Library,Wed,3 pm,Main hall\nC3,Swim,Fri,5 pm,Pool\nD4,Groceries,Sat,9 am,Market',
+'ID,Activity,Day,Time,Place\nA1,Art club,Tue,5 pm,Room 4\nB2,Library,Wed,3 pm,Main hall\nC3,Swim,Thu,5 pm,Pool\nE5,Picnic,Sun,1 pm,Park'],
+['2026-05-01','2026-05-12',
+'Offer,Item,USD,Lead days\nQ1,Paper rolls,15.00,3\nQ2,Boxes,24.00,7\nQ3,Envelopes,11.00,2',
+'Offer,Item,USD,Lead days\nQ1,Paper rolls,16.50,2\nQ2,Boxes,24.00,7\nQ4,Tape,5.00,1'],
+['2026-09-01','2026-09-08',
+'Notice,Topic,Closes,Status\nN1,"Park, east side",2026-09-11,Open\nN2,Bus routes,2026-09-04,Open\nN3,Library hours,2026-09-26,Open',
+'Notice,Topic,Closes,Status\nN1,"Park, east side",2026-09-18,Open\nN2,Bus routes,2026-09-04,Closed\nN3,Library hours,2026-09-26,Open\nN4,Bike paths,2026-10-02,Open']
+]
+const enc=new TextEncoder(), max=1048576
+const states=[{},{}]
+let revision=0, report=null, filter='all', page=0, chosen=0
+function requireThat(ok,text){if(!ok)throw Error(text)}
+function el(tag,text,cls){
+  const e=document.createElement(tag)
+  if(text!==undefined)e.textContent=text
+  if(cls)e.className=cls
+  return e
+}
+function parse(source,headerOnly=false){
+  const s=source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')
+  let values=[],cell='',quoted=false,after=false,rows=[],header=null,used=false
+  function finish(){
+    if(!used)return
+    values.push(cell)
+    if(!header){
+      header=values.map(x=>x.trim())
+      requireThat(header.length<=50 && header.every(x=>x.length&&x.length<=100) && new Set(header).size===header.length,
+        'Use 1–50 unique, nonempty headers, each up to 100 characters.')
+    }else{
+      requireThat(values.length===header.length,'Wrong field count in data row '+(rows.length+1)+'.')
+      rows.push(values)
+      requireThat(rows.length<=3000 && rows.length*header.length<=100000,'More than 3,000 rows or 100,000 cells.')
+    }
+    values=[];cell='';used=false;after=false
+  }
+  for(const c of s){
+    if(quoted){if(c==='"'){quoted=false;after=true}else cell+=c;continue}
+    if(c==='\n'){finish();if(headerOnly&&header)break;continue}
+    used=true
+    if(c===','){
+      requireThat(values.length<49,'More than 50 columns.')
+      values.push(cell);cell='';after=false
+    }else if(c==='"'){
+      requireThat(!cell||after,'Quote inside an unquoted field.')
+      if(after)cell+='"'
+      quoted=true;after=false
+    }else{
+      requireThat(!after,'Unexpected text after a closing quote.')
+      cell+=c
+    }
+  }
+  requireThat(!quoted,'Unclosed quoted field.')
+  finish()
+  requireThat(header,'Add a header row.')
+  return {header,rows}
+}
+function sayError(message){get('error').textContent=message;get('error').hidden=false;get('message').textContent=''}
+function invalidate(){
+  revision++;report=null;get('results').hidden=true;get('error').hidden=true
+  get('rows').replaceChildren();get('context').textContent='';get('filters').replaceChildren()
+  get('message').textContent='Choose a shared ID and compare when both lists are ready.'
+}
+function refresh(){
+  let selected=get('key').value
+  get('key').replaceChildren()
+  try{
+    const [a,b]=states.map((_,i)=>parse(get('text'+i).value,true).header)
+    const keys=a.filter(k=>b.includes(k))
+    for(const k of keys)get('key').add(new Option(k,k))
+    if(keys.includes(selected))get('key').value=selected
+    else if(keys.some(k=>k.toLowerCase()==='id'))get('key').value=keys.find(k=>k.toLowerCase()==='id')
+  }catch{}
+  if(!get('key').options.length)get('key').add(new Option('No shared header',''))
+  get('compare').disabled=states.some(x=>x.pending)
+  for(const b of document.querySelectorAll('[data-sample]'))b.setAttribute('aria-pressed',String(+b.dataset.sample===chosen))
+}
+for(let i=0;i<2;i++){
+  const label=i?'After':'Before', block=el('section',undefined,'side')
+  block.innerHTML='<div class="bar"><div class="inline"><label class="number" for="label'+i+'">'+label+'</label><input type="text" autocomplete="off" maxlength="64" id="label'+i+'" aria-label="'+label+' snapshot label"></div><label class="upload">↑ Choose CSV<input id="file'+i+'" type="file" accept=".csv,text/csv" aria-label="'+label+' CSV file"></label></div><textarea id="text'+i+'" autocomplete="off" spellcheck="false" aria-label="'+label+' CSV text" placeholder="Paste CSV with a header row"></textarea><div class="meta" id="meta'+i+'"></div>'
+  get('sides').append(block)
+  const state=states[i],input=get('file'+i),area=get('text'+i)
+  area.oninput=()=>{
+    state.token={};state.pending=false;state.bytes=null;input.value='';chosen=-1
+    get('meta'+i).textContent='Pasted or edited text'
+    invalidate();refresh()
+  }
+  get('label'+i).oninput=()=>{chosen=-1;invalidate();refresh()}
+  input.onchange=async()=>{
+    const file=input.files[0]
+    if(!file)return
+    const token=state.token={}
+    state.pending=true;state.bytes=null;area.value='';chosen=-1
+    get('meta'+i).textContent='Reading…';invalidate();refresh()
+    try{
+      requireThat(file.size<=max,'File exceeds 1 MiB.')
+      const bytes=new Uint8Array(await file.arrayBuffer())
+      if(state.token!==token)return
+      area.value=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes)
+      state.bytes=bytes
+      get('meta'+i).textContent='File loaded locally · '+bytes.length.toLocaleString()+' bytes'
+    }catch(e){
+      if(state.token!==token)return
+      state.bytes=null;area.value='';get('meta'+i).textContent='Choose a new UTF-8 CSV'
+      sayError(label+' list · '+(file.size>max?'File exceeds 1 MiB.':'Could not read the file as UTF-8.'))
+    }finally{if(state.token===token){state.pending=false;input.value='';refresh()}}
+  }
+}
+function load(index){
+  invalidate();chosen=index
+  const values=samples[index]||['Before','After','','']
+  states.forEach((state,i)=>{
+    state.token={};state.pending=false;state.bytes=null
+    get('label'+i).value=values[i];get('text'+i).value=values[i+2];get('file'+i).value=''
+    get('meta'+i).textContent=index<0?'UTF-8 CSV · 1 MiB maximum':'Example · edit any value to try it'
+  })
+  get('key').replaceChildren();refresh()
+  if(index>=0)compare()
+}
+function read(i){
+  try{
+    const label=get('label'+i).value.trim(),text=get('text'+i).value
+    const bytes=states[i].bytes||enc.encode(text)
+    requireThat(label,'Enter a snapshot label.')
+    requireThat(bytes.length<=max,'Input exceeds 1 MiB.')
+    const {header,rows}=parse(text)
+    return {header,rows,bytes,label,origin:states[i].bytes?'file':'text'}
+  }catch(e){throw Error((i?'After':'Before')+' list · '+e.message)}
+}
+function indexRows(list,key,side){
+  const map=new Map(),col=list.header.indexOf(key)
+  list.rows.forEach((row,i)=>{
+    const id=row[col].trim()
+    requireThat(id,side+' list · Empty ID in data row '+(i+1)+'.')
+    requireThat(!map.has(id),side+' list · Duplicate ID in data row '+(i+1)+'. Choose a unique key.')
+    map.set(id,row)
+  })
+  return map
+}
+async function receipt(list){
+  const hash=await crypto.subtle.digest('SHA-256',list.bytes)
+  return {label:list.label,origin:list.origin,bytes:list.bytes.length,rows:list.rows.length,
+    sha256:Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')}
+}
+async function compare(){
+  invalidate()
+  const token=revision
+  try{
+    requireThat(!states.some(x=>x.pending),'Wait for both files to finish loading.')
+    const a=read(0),b=read(1),key=get('key').value
+    requireThat(a.label!==b.label,'Give the two snapshots different labels.')
+    requireThat(a.header.length===b.header.length&&a.header.every(k=>b.header.includes(k)),'Use the same column names in both lists. Column order can differ.')
+    requireThat(key&&a.header.includes(key),'Choose a shared ID column.')
+    const left=indexRows(a,key,'Before'),right=indexRows(b,key,'After')
+    const cols=a.header.filter(k=>k!==key).map(k=>[k,a.header.indexOf(k),b.header.indexOf(k)])
+    const records=[],counts={changed:0,new:0,missing:0,unchanged:0}
+    for(const id of new Set([...left.keys(),...right.keys()])){
+      const l=left.get(id),r=right.get(id)
+      const fields=cols.map(([column,p,q])=>({column,before:l?l[p]:null,after:r?r[q]:null}))
+      const status=!l?'new':!r?'missing':fields.some(f=>f.before!==f.after)?'changed':'unchanged'
+      counts[status]++;records.push({id,status,fields})
+    }
+    requireThat(globalThis.crypto?.subtle,'Open this file in a modern browser with Web Crypto support.')
+    const [before,after]=await Promise.all([receipt(a),receipt(b)])
+    if(token!==revision)return
+    report={format:'darbytools.comparison.v1',key,before,after,counts,
+      missingMeans:'Absent from the second input. Deletion is unverified.',records}
+    get('context').textContent=a.label+' → '+b.label+' · '+key
+    get('message').textContent=''
+    get('results').hidden=false
+    filter='all';page=0;render()
+  }catch(e){if(token===revision)sayError(e.message)}
+}
+function display(text){return text===''?'(empty)':text}
+function render(){
+  const subset=report.records.filter(r=>filter==='all'||r.status===filter)
+  const start=page*12,end=Math.min(start+12,subset.length)
+  get('filters').replaceChildren()
+  for(const [name,count] of Object.entries({all:report.records.length,...report.counts})){
+    const button=el('button',name[0].toUpperCase()+name.slice(1))
+    button.append(el('b',String(count)));button.dataset.filter=name
+    button.setAttribute('aria-pressed',String(name===filter))
+    button.onclick=()=>{filter=name;page=0;render();get('filters').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+    get('filters').append(button)
+  }
+  const rows=get('rows')
+  rows.replaceChildren()
+  if(!subset.length)rows.append(el('p','No rows in this view.'))
+  for(const r of subset.slice(start,end)){
+    const item=el('div',undefined,'row'),fields=el('div',undefined,'fields')
+    const identifier=el('div')
+    identifier.append(el('strong',r.id))
+    const caption=r.fields.find(f=>f.before && f.before===f.after)
+    if(r.status==='changed' && caption)identifier.append(el('div',caption.before,'key'))
+    item.append(el('span',r.status,'badge '+r.status),identifier,fields)
+    for(const f of r.fields){
+      if(r.status==='changed'&&f.before===f.after)continue
+      const field=el('div',undefined,'field')
+      field.append(el('span',f.column,'key'))
+      const val=el('span',undefined,'val')
+      if(r.status==='changed')val.append(el('span',display(f.before),'before'),el('span','→','arrow'),el('span',display(f.after),'after'))
+      else val.textContent=display(f.after??f.before)
+      field.append(val);fields.append(field)
+    }
+    rows.append(item)
+  }
+  get('page').textContent=subset.length?(start+1)+'–'+end+' of '+subset.length:''
+  get('prev').disabled=!page;get('next').disabled=end===subset.length
+  get('paging').hidden=subset.length<=12
+}
+get('prev').onclick=()=>{page--;render();get('results').scrollIntoView()}
+get('next').onclick=()=>{page++;render();get('results').scrollIntoView()}
+get('download').onclick=()=>{
+  if(!report)return
+  const link=el('a')
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
+  link.download='what-changed.json';link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+get('compare').onclick=compare
+get('clear').onclick=()=>load(-1)
+get('key').onchange=invalidate
+for(const b of document.querySelectorAll('[data-sample]'))b.onclick=()=>load(+b.dataset.sample)
+load(0)
+</script>
+</body>
+</html>
