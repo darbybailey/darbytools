@@ -397,7 +397,78 @@
         'Listen before sharing. A new 16-bit WAV is created and your original stays unchanged.'}));
 
     let selected = null, sourceURL = '', resultURL = '', preview = null, revision = 0, busy = false;
-    let cancelProbe = null;
+    let cancelProbe = null, stopTransfer = null;
+
+    // Send only the processed WAV, after a second click in the destination.
+    // The new tab provides a private channel. Nothing goes into the URL or storage.
+    function videoControls(wav, current) {
+      const manual = 'Choose Save WAV, then select the saved file in Audio to Video.';
+      const feedback = status();
+      const send = button('Open in Audio to Video', openVideo, true);
+      const stop = button('Cancel transfer', () => stopTransfer?.('Transfer cancelled.'), true);
+      stop.hidden = true;
+      const available = window.isSecureContext && /^https?:$/.test(location.protocol) &&
+        window.MessageChannel && window.top === window;
+      const hint = el('p', {class: 'hint', text: available ?
+        'Opens a new tab. Confirm there to use the edit without saving a file.' : manual});
+      if (!available) return [hint];
+      return [actions(send, stop), hint, feedback];
+
+      function openVideo(click) {
+        if (!click.isTrusted || stopTransfer || !current()) return;
+        const target = new URL('creators/index.html#audio-to-video', location.href);
+        let tab, port, timer;
+        const expires = Date.now() + 120000;
+        const failed = 'Could not transfer the edit. ' + manual;
+        // Checking the destination again on acceptance rules out a navigated tab.
+        function valid() {
+          try {
+            return current() && Date.now() < expires && !tab.closed && tab.location.href === target.href;
+          } catch { return false; }
+        }
+        function end(text, sent = false) {
+          if (stopTransfer !== end) return;
+          window.removeEventListener('message', ready);
+          clearTimeout(timer);
+          if (port) {
+            if (!sent) port.postMessage('cancel');
+            port.close();
+          }
+          stopTransfer = null;
+          send.disabled = false;
+          stop.hidden = true;
+          say(feedback, text);
+        }
+        function ready(event) {
+          if (!event.isTrusted || event.origin !== location.origin || event.source !== tab ||
+              event.data !== 'darby-wav/1' || event.ports.length !== 1) return;
+          window.removeEventListener('message', ready);
+          port = event.ports[0];
+          if (!valid()) return end(failed);
+          port.onmessageerror = () => end(failed);
+          port.onmessage = answer => {
+            if (stopTransfer !== end) return;
+            if (answer.data === 'decline') return end('Transfer cancelled. Your edit is still here.');
+            if (answer.data !== 'accept' || !valid()) return end(failed);
+            try {
+              port.postMessage(wav);
+              end('WAV sent to the new tab. Keep a copy with Save WAV.', true);
+            } catch { end(failed); }
+          };
+          port.postMessage({size: wav.size, expires});
+        }
+        try { tab = window.open(target.href, '_blank'); } catch { /* Save remains available. */ }
+        if (!tab) return say(feedback, 'The new tab could not open. ' + manual, true);
+        preview.pause();
+        original.pause();
+        stopTransfer = end;
+        send.disabled = true;
+        stop.hidden = false;
+        say(feedback, 'Keep this tab open. Accept the edited WAV in the new tab within two minutes.');
+        window.addEventListener('message', ready);
+        timer = setTimeout(() => end('Transfer expired. ' + manual), 120000);
+      }
+    }
     // Ask the player for the encoded duration before allocating expanded PCM.
     function probeDuration() {
       if (original.error) return Promise.reject(Error('This file could not be decoded. Try a WAV file.'));
@@ -424,6 +495,7 @@
       }
     }
     function discard() {
+      stopTransfer?.('');
       if (cancelProbe) cancelProbe();
       close(preview, resultURL);
       preview = null; resultURL = '';
@@ -529,8 +601,8 @@
           actions(button('Save WAV', () => download(id + '.wav', wav)), compare, stop,
             edited.report ? button(isSermon ? 'Save edit list' : 'Save measurements',
               () => download(id + '.txt', edited.report), true) : null),
-          el('p', {class:'hint', text: isShow ? 'For video, save the WAV and choose it in Audio to Video.' :
-            'Save the WAV before leaving. Project settings do not include audio.'})));
+          videoControls(wav, current),
+          el('p', {class:'hint', text: 'Save the WAV before leaving. Project settings do not include audio.'})));
         say(message, 'Edit complete. Listen and compare before you save.');
         finish();
       } catch (error) {
