@@ -1,24 +1,51 @@
 'use strict';
 const query = document.querySelector('#query');
-const cards = [...document.querySelectorAll('.grid a')];
-function filter(){
-  const words = query.value.toLowerCase().trim().split(/\s+/);
-  let visible = 0;
-  for (const card of cards){
-    card.hidden = !words.every(w=>card.textContent.toLowerCase().includes(w));
-    if(!card.hidden)visible++;
+const count = document.querySelector('#count');
+const empty = document.querySelector('.empty');
+const privacy = document.querySelector('#privacy');
+const normalize = text => text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const cards = [...document.querySelectorAll('.card')].map(card => ({
+  card, words: normalize([card.querySelector('h2').textContent, card.querySelector('p').textContent, card.dataset.words].join(' '))
+}));
+
+function filter() {
+  const terms = normalize(query.value).split(' ').filter(Boolean);
+  const matches = [];
+  for (const {card, words} of cards) {
+    card.hidden = !terms.every(term => words.includes(term));
+    if (!card.hidden) matches.push(card);
   }
-  for (const section of document.querySelectorAll('#everyday,#studio')){
-    section.hidden = !section.querySelector('a:not([hidden])');
+  const n = matches.length;
+  count.textContent = n === 1 ? '1 tool · Press Enter to open' :
+    (terms.length ? n + ' of ' : '') + cards.length + ' tools';
+  empty.hidden = n !== 0;
+  return matches;
+}
+
+function reset() {
+  query.value = '';
+  filter();
+  query.focus();
+}
+
+query.closest('.finder').hidden = false;
+query.addEventListener('input', filter);
+query.addEventListener('keydown', event => {
+  if (event.isComposing) return;
+  if (event.key === 'Escape') reset();
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    const matches = filter();
+    if (matches.length === 1) matches[0].click();
+    else if (matches.length) matches[0].focus();
+    else document.querySelector('#clear').focus();
   }
-  document.querySelector('#count').textContent = visible
-    ? visible + (visible===1?' tool':' tools') + ' available'
-    : 'No matches. Try another word or clear the search.';
-}
-query.closest('.finder').hidden=false;
-query.addEventListener('input',filter);
-for(const link of document.querySelectorAll('nav a:not([href="#privacy"])')){
-  link.addEventListener('click',()=>{query.value='';filter()});
-}
-window.addEventListener('pageshow',filter);
+});
+document.querySelector('#clear').addEventListener('click', reset);
+document.querySelector('a[href="#privacy"]').addEventListener('click', () => {
+  privacy.open = true;
+  privacy.querySelector('summary').focus();
+});
+if (location.hash === '#privacy') privacy.open = true;
+window.addEventListener('pageshow', filter);
 filter();

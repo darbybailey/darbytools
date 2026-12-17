@@ -5,88 +5,111 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>DarbyTools · Take an hour back</title>
-<link rel="stylesheet" href="creators/shared/fonts.css">
+<title>Darby Tools</title>
+<meta name="theme-color" content="#0b0e1c">
+<meta name="description" content="Small, focused tools that run right in your browser. Edit audio, compare files and make plans without an account.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:,">
 <script defer src="catalog.js"></script>
 </head>
 <body>
-<header>
-  <div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M4 3h11c25 0 25 34 0 34H4L16 20Z" fill="#164d47"/><path d="M16 3l8 17-8 17L7 20Z" fill="#ed7445"/><circle cx="16" cy="20" r="4" fill="#fff6da"/></svg>DarbyTools</div>
-  <nav><a href="#everyday">Everyday</a><a href="#studio">Creator previews</a><a href="#privacy">Privacy</a></nav>
-</header>
 <main>
-<div class="intro">
-  <div><small>Free browser tools</small>
-    <h1>Take an hour <em>back.</em></h1>
-    <p>Find a passage, compare two lists or turn a voice recording into a video. Your files stay on this device. No sign-in or AI service needed.</p>
+  <header>
+    <div>
+      <h1>Darby <span>Tools</span></h1>
+      <p class="intro">Small, focused tools that run right in your browser.</p>
+    </div>
+    <div class="finder" role="search" hidden>
+      <label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="query" aria-label="Find a tool" placeholder="Find a tool" autocomplete="off" enterkeyhint="search" aria-controls="tools">
+      </label>
+      <span id="count" role="status"></span>
+    </div>
+  </header>
+  <section class="grid" id="tools" aria-label="Browser tools">
+    <a class="card" href="audio-to-video/index.html" data-words="mp3 wav music podcast recording sound portrait video instagram waveform">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="15" r="3"/></svg></span>
+      <h2>Audio to Video</h2>
+      <p>Drop in audio, add a picture and title, then save a video for YouTube, Shorts or Reels.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="everyday/index.html#trim-silence" data-words="cut remove quiet gaps audio mp3 podcast speech">
+      <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 16V20M6 12V24M10 6V30M14 13V23M18 17V19M22 17V19M26 11V25M30 7V29M34 15V21"/></svg></span>
+      <h2>Trim the Silence</h2>
+      <p>Shorten long pauses in a recording. Listen to the edit and save a new WAV file.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="creators/index.html#mic-check" data-words="audio test levels volume sound">
+      <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="12" y="3" width="12" height="19" rx="6"/><path d="M7 15Q7 27 18 27Q29 27 29 15M18 27V33M12 33H24"/></svg></span>
+      <h2>Mic Check</h2>
+      <p>Record eight seconds of quiet and speech. Check your microphone for noise and clipping.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="everyday/index.html#ask-my-files" data-words="find words notes documents txt md phrase">
+      <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M19 28H5V3H21L27 9V13M20 3V10H27M10 11H16M10 16H14M27 26L33 32"/><circle cx="22" cy="21" r="7"/></svg></span>
+      <h2>Ask My Files</h2>
+      <p>Search text, Markdown and CSV files together. See each matching passage and its filename.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="what-changed/index.html" data-words="diff spreadsheet list data report new deleted removed table">
+      <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="5" width="30" height="26" rx="3"/><path d="M3 13H33M16 13V31M8 22H11M21 22H28M24.5 18V26"/></svg></span>
+      <h2>What Changed?</h2>
+      <p>Compare two CSV files by ID. See which rows changed, appeared or went missing.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="everyday/index.html#phone-call-helper" data-words="conversation notes prepare script telephone appointment">
+      <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 5L11 4L15 13L11 17Q14 22 19 25L23 21L32 25L31 31C18 35 1 18 5 5ZM20 5H31M20 10H28M20 15H25"/></svg></span>
+      <h2>Phone Call Helper</h2>
+      <p>Write an opening line, questions and a checklist for a call you need to make.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="everyday/index.html#this-weeks-food" data-words="meal plan groceries grocery menu recipes dinner">
+      <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 17H33Q30 31 18 31Q6 31 3 17ZM13 31H23M10 12C7 9 13 7 10 4M18 12C15 9 21 7 18 4M26 12C23 9 29 7 26 4"/></svg></span>
+      <h2>This Week’s Food</h2>
+      <p>Plan five or seven dinners and combine the ingredients into one shopping list.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="everyday/index.html#bulletin-maker" data-words="news community newsletter church print speaking">
+      <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 4H27V28Q27 32 31 32H8Q4 32 4 28ZM27 11H33V29Q33 32 31 32M9 10H22M9 16H15V23H9ZM19 16H22M19 22H22"/></svg></span>
+      <h2>Bulletin Maker</h2>
+      <p>Turn announcements into a printable bulletin and a shorter script to read aloud.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="everyday/index.html#volunteer-schedule" data-words="calendar people rota roster dates team organize">
+      <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="7" width="28" height="24" rx="3"/><path d="M11 4V11M25 4V11M4 15H32M12 22L16 26L24 19"/></svg></span>
+      <h2>Volunteer Schedule</h2>
+      <p>Rotate shifts across a team and prepare individual reminders to copy and send.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="creators/index.html#go-live-kit" data-words="twitter livestream camera stream capture video screen">
+      <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="3"/><path d="M12 11Q5 18 12 25M24 11Q31 18 24 25M8 6Q-3 18 8 30M28 6Q39 18 28 30"/></svg></span>
+      <h2>X Live Desk</h2>
+      <p>Rehearse a show, record a local take and draft posts. You start the broadcast on X.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="creators/index.html#x-skin" data-words="twitter font style theme social browser rose pink">
+      <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 8H8M16 8H32M4 18H20M28 18H32M4 28H12M20 28H32"/><circle cx="12" cy="8" r="4"/><circle cx="24" cy="18" r="4"/><circle cx="16" cy="28" r="4"/></svg></span>
+      <h2>X Skin</h2>
+      <p>Try different colors, type sizes and sidebar settings for X. Download the optional Chrome extension.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+  </section>
+  <div class="empty" hidden>
+    <h2>No matching tools</h2>
+    <p>Try “audio”, “CSV” or “dinner”.</p>
+    <button type="button" id="clear">Show all tools</button>
   </div>
-  <div class="finder" hidden>
-    <label for="query">What do you need to do?</label>
-    <input type="search" id="query" placeholder="Try “audio” or “CSV”" autocomplete="off">
-    <span id="count" role="status"></span>
-  </div>
-</div>
-<section id="everyday">
-  <h2>Everyday tools</h2>
-  <div class="grid">
-    <a href="everyday/index.html#ask-my-files">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M19 28H5V3H21L27 9V13M20 3V10H27M10 11H16M10 16H14M27 26L33 32"/><circle cx="22" cy="21" r="7"/></svg>
-      <h3>Ask My Files</h3><p>Search across text, Markdown and CSV files. Get the matching words and filenames.</p>
-    </a>
-    <a href="what-changed/index.html">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="5" width="30" height="26" rx="3"/><path d="M3 13H33M16 13V31M8 22H11M21 22H28M24.5 18V26"/></svg>
-      <h3>What Changed?</h3><p>Compare two CSV lists by ID. Find new, changed and missing rows, then download the report.</p>
-    </a>
-    <a href="everyday/index.html#trim-silence">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 16V20M6 12V24M10 6V30M14 13V23M18 17V19M22 17V19M26 11V25M30 7V29M34 15V21"/></svg>
-      <h3>Trim the Silence</h3><p>Shorten long pauses in audio. Listen back and save a new WAV recording.</p>
-    </a>
-    <a href="everyday/index.html#phone-call-helper">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 5L11 4L15 13L11 17Q14 22 19 25L23 21L32 25L31 31C18 35 1 18 5 5ZM20 5H31M20 10H28M20 15H25"/></svg>
-      <h3>Phone Call Helper</h3><p>Put your request into an opening line, questions and a checklist for your call.</p>
-    </a>
-    <a href="everyday/index.html#this-weeks-food">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 17H33Q30 31 18 31Q6 31 3 17ZM13 31H23M10 12C7 9 13 7 10 4M18 12C15 9 21 7 18 4M26 12C23 9 29 7 26 4"/></svg>
-      <h3>This Week’s Food</h3><p>Plan five or seven dinners and combine their ingredients into one shopping list.</p>
-    </a>
-    <a href="everyday/index.html#bulletin-maker">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 4H27V28Q27 32 31 32H8Q4 32 4 28ZM27 11H33V29Q33 32 31 32M9 10H22M9 16H15V23H9ZM19 16H22M19 22H22"/></svg>
-      <h3>Bulletin Maker</h3><p>Enter announcements once. Edit a print bulletin and a shorter script to read aloud.</p>
-    </a>
-    <a href="everyday/index.html#volunteer-schedule">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="7" width="28" height="24" rx="3"/><path d="M11 4V11M25 4V11M4 15H32M12 22L16 26L24 19"/></svg>
-      <h3>Volunteer Schedule</h3><p>Rotate shifts across a team. Check the dates and copy individual reminders to send.</p>
-    </a>
-  </div>
-</section>
-<section id="studio">
-  <h2>Creator previews</h2>
-  <p>These tools depend on browser and device support. Check your result before sharing.</p>
-  <div class="grid">
-    <a href="creators/index.html#audio-to-video">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="5" width="30" height="26" rx="4"/><path d="M14 11L25 18L14 25Z"/></svg>
-      <h3>Audio to Video</h3><p>Pair audio with an image, title and waveform. Save a video in a supported format.</p>
-    </a>
-    <a href="creators/index.html#mic-check">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="12" y="3" width="12" height="19" rx="6"/><path d="M7 15Q7 27 18 27Q29 27 29 15M18 27V33M12 33H24"/></svg>
-      <h3>Mic Check</h3><p>Record eight seconds of room sound and speech. Check for clipping and noise.</p>
-    </a>
-    <a href="creators/index.html#go-live-kit">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="3"/><path d="M12 11Q5 18 12 25M24 11Q31 18 24 25M8 6Q-3 18 8 30M28 6Q39 18 28 30"/></svg>
-      <h3>X Live Desk</h3><p>Rehearse, record a local camera or screen take and prepare posts. Start any broadcast yourself on X.</p>
-    </a>
-    <a href="creators/index.html#x-skin">
-      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 8H8M16 8H32M4 18H20M28 18H32M4 28H12M20 28H32"/><circle cx="12" cy="8" r="4"/><circle cx="24" cy="18" r="4"/><circle cx="16" cy="28" r="4"/></svg>
-      <h3>X Skin</h3><p>Preview colors, type and sidebar settings for X. A Chrome extension is available for manual installation.</p>
-    </a>
-  </div>
-</section>
-<section id="privacy">
-  <h2>What stays here?</h2>
-  <p>Download the results you want before leaving a tool. The everyday tools work in memory. Creator preferences and show notes can stay in this browser when you choose to keep them. Clear site data on a shared device. Opening an X link takes you to X and can include the text you choose to share.</p>
-</section>
+  <details id="privacy">
+    <summary>Where does my work go?</summary>
+    <p>Your files stay on this device. The tools work without a sign-in or an AI service. Save your results before leaving a tool. Reloading clears everyday tasks.</p>
+    <p>Creator tools depend on browser support. Color choices and saved show notes can stay in this browser. Clear site data on shared devices. Opening an X link can send the draft you choose to share to X.</p>
+  </details>
 </main>
-<footer><span>© 2026 Pip Projects, Inc.</span><span>DarbyTools · Created by Darby Bailey</span></footer>
-</body></html>
+<footer>
+  <span>© 2026 Pip Projects Inc.</span>
+  <a href="#privacy">Privacy</a>
+  <a href="https://github.com/darbybailey/darbytools" rel="noreferrer">Source on GitHub</a>
+</footer>
+</body>
+</html>
