@@ -932,9 +932,36 @@
     const keep = button('Apply edit',() => {
       if (apply()) say(msg,'Saved this change in the cue list.');
     });
+    const divide = field('cue-break','Start the second caption with',{
+      type:'select','data-skip':true
+    });
+    const when = field('cue-time','Split time in seconds',{
+      type:'number',min:0,max:7200,step:.001,'data-skip':true
+    });
+    const atPlayer = button('Use playhead',() => {
+      player.pause();
+      when.value = format(Math.round(player.currentTime * 1000));
+      when.focus();
+    },true);
+    const split = button('Split caption',() => restructure(true));
+    const join = button('Merge with next',() => restructure(false),true);
+    const undo = button('Undo split or merge',() => {
+      if (!previous || pending) return;
+      player.pause();
+      show(previous.rows,previous.index);
+      choose.focus();
+      say(msg,'Restored the previous captions and timings.');
+    },true);
+    let previous = null;
     const edit = el('div',{class:'stack',hidden:true},choose.group,text.group,row(start.group,end.group),
       actions(keep,play,markStart,markEnd),
-      hint('Pause the clip and mark a boundary at the playhead. Applying a change also moves the adjoining boundary if the two times matched.'));
+      hint('Pause the clip and mark a boundary at the playhead. Applying a change also moves the adjoining boundary if the two times matched.'),
+      el('details',{},el('summary',{text:'Split or merge captions'}),
+        el('div',{class:'stack'},
+          hint('Choose a word and a time inside this caption. Start with the midpoint or enter seconds to the nearest millisecond. Maximum 300 captions.'),
+          row(divide.group,when.group),actions(atPlayer,split),
+          hint('Only captions that touch can merge. Undo is available until your next edit.'),
+          actions(join,undo))));
     const srt = button('Save SRT',() => save(false));
     const vtt = button('Save WebVTT',() => save(true),true);
     panel('Adjust and export',load.group,edit,el('details',{},el('summary',{text:'Edit the full cue list'}),sheet.group),
@@ -961,7 +988,11 @@
     }
     function controls() {
       forget.hidden = !url;
-      play.disabled = markStart.disabled = markEnd.disabled = !url || loading;
+      play.disabled = markStart.disabled = markEnd.disabled = atPlayer.disabled = !url || loading;
+      undo.disabled = !previous || loading;
+      split.disabled = loading || !divide.value || cues.length >= 300;
+      split.title = cues.length >= 300 ? 'The cue list is full. Merge captions before splitting.' : '';
+      join.disabled = loading || selectedCue + 1 >= cues.length;
       edit.hidden = !cues.length;
       srt.disabled = vtt.disabled = !cues.length || loading;
     }
@@ -1027,8 +1058,20 @@
       start.value = format(c.a);
       end.value = format(c.b);
       text.value = c.text;
+      splitChoices();
+      when.value = format(Math.floor((c.a + c.b) / 2));
+      controls();
+    }
+    function splitChoices() {
+      const words = [...text.value.trim().matchAll(/\S+/gu)].slice(1);
+      divide.replaceChildren(...words.map(({index}, i) =>
+        new Option((i + 2) + ' · ' + text.value.trim().slice(index, index + 48),String(index))));
+      if (words.length) divide.selectedIndex = Math.floor((words.length - 1) / 2);
+      else divide.add(new Option('Enter at least two words',''));
+      divide.disabled = !words.length;
     }
     function show(rows, selected = 0, rewrite = true) {
+      previous = null;
       cues = rows;
       choose.replaceChildren(...rows.map((c,i) => el('option',{value:i,text:(i + 1) + '  ·  ' + stamp(c.a) + '  ·  ' + c.text.slice(0,40)})));
       if (rewrite) sheet.value = subtitleText(rows);
@@ -1061,20 +1104,50 @@
     function mark(first) {
       player.pause();
       (first ? start : end).value = format(Math.round(player.currentTime * 1000));
+      previous = null;
+      controls();
       pending = true;
       say(msg,'Boundary selected. Apply the edit to keep it.');
+    }
+    // Validate edits on a copy. Failed operations leave the sheet and draft intact.
+    function editedRows() {
+      if (!start.checkValidity() || !end.checkValidity()) throw Error('Enter start and end times to the nearest millisecond.');
+      const i = selectedCue;
+      const list = cues.map(c => ({...c}));
+      const a = Math.round(+start.value * 1000), b = Math.round(+end.value * 1000);
+      if (i && list[i - 1].b === list[i].a) list[i - 1].b = a;
+      if (i + 1 < list.length && list[i + 1].a === list[i].b) list[i + 1].a = b;
+      list[i] = {a,b,text:wording(text.value)};
+      return schedule(list,limit());
+    }
+    function restructure(dividing) {
+      try {
+        const i = selectedCue, before = editedRows(), list = before.slice();
+        const {a,b,text:line} = before[i];
+        if (dividing) {
+          const cut = +divide.value, ms = Math.round(+when.value * 1000);
+          if (!cut || !when.value || !when.checkValidity() || ms <= a || ms >= b)
+            throw Error('Choose a word and a split time strictly inside the caption.');
+          list.splice(i,1,{a,b:ms,text:wording(line.slice(0,cut))},
+            {a:ms,b,text:wording(line.slice(cut))});
+        } else {
+          const next = before[i + 1];
+          if (!next || next.a !== b) throw Error('These captions have a gap. Adjust their times before merging.');
+          list.splice(i,2,{a,b:next.b,text:wording(line + ' ' + next.text)});
+        }
+        schedule(list,limit());
+        player.pause();
+        show(list,dividing ? i + 1 : i);
+        previous = {rows:before,index:i};
+        controls();
+        choose.focus();
+        say(msg,(dividing ? 'Split caption. ' : 'Merged captions. ') + list.length + ' in the cue list.');
+      } catch (err) { say(msg,err.message,true); }
     }
     function apply() {
       if (!pending) return cues.length > 0;
       try {
-        if (!start.checkValidity() || !end.checkValidity()) throw Error('Enter start and end times to the nearest millisecond.');
-        const i = +choose.value;
-        const list = cues.map(c => ({...c}));
-        const a = Math.round(+start.value * 1000), b = Math.round(+end.value * 1000);
-        if (i && list[i - 1].b === list[i].a) list[i - 1].b = a;
-        if (i + 1 < list.length && list[i + 1].a === list[i].b) list[i + 1].a = b;
-        list[i] = {a,b,text:wording(text.value)};
-        show(schedule(list,limit()),i);
+        show(editedRows(),selectedCue);
         return true;
       } catch (err) { say(msg,err.message,true); return false; }
     }
@@ -1084,6 +1157,9 @@
         isVtt ? 'text/vtt;charset=utf-8' : 'application/x-subrip;charset=utf-8');
     }
     for (const input of [text,start,end]) input.addEventListener('input',() => {
+      previous = null;
+      if (input === text) splitChoices();
+      controls();
       pending = true;
       say(msg,'Apply this edit or choose another cue to keep it.');
     });
