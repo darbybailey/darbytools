@@ -89,6 +89,7 @@ def render(page, target, audio, dimensions):
             assert any(abs(x[0]) > 100 for x in struct.iter_unpack('<h', pcm[:8000])), 'Silent opening'
             assert any(abs(x[0]) > 100 for x in struct.iter_unpack('<h', pcm[-8000:])), 'Silent ending'
     print(movie.suggested_filename, path.stat().st_size, 'bytes, playable', dimensions, 'audio', audio)
+    return path
 
 
 with sync_playwright() as pw, tempfile.TemporaryDirectory() as scratch:
@@ -163,7 +164,45 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as scratch:
     expect(p.locator('#output video')).to_have_count(0)
 
     open_tool('flyover-video')
+    stops = p.get_by_label('Jump to waypoint', exact=True)
+    position = p.locator('#route-position')
+    labels = command('Save waypoint WebVTT')
+    p.fill('#waypoints','179,0,Start\n180,0,Bridge & Bay\n-179,0,End')
+    stops.focus()
+    stops.press('End')
+    expect(position).to_contain_text('179.0000°W')
+    assert p.input_value('#movie-position') == '1000'
+    stops.press('ArrowUp')
+    expect(position).to_contain_text('Bridge & Bay')
+    expect(position).to_contain_text('111 km of 222 km')
+    assert p.input_value('#movie-position') == '500'
+    assert 'Bridge & Bay' in p.get_attribute('#movie-position','aria-valuetext')
+    p.locator('#movie-position').press('Home')
+    assert stops.input_value() == ''
+    expect(position).to_contain_text('179.0000°E')
+    p.fill('#waypoints','0,0,A\n1,0,B\n1,0,C\n4,0,D')
+    stops.select_option('2')
+    expect(position).to_contain_text('C · 0.0000°N 1.0000°E')
+    assert p.input_value('#movie-position') == '326'
+    click('Preview')
+    expect(stops).to_be_disabled()
+    expect(labels).to_be_disabled()
+    click('Stop')
+    expect(stops).to_be_enabled()
+    p.fill('#waypoints','0,0,<b>Example</b>\n1,0,Last')
+    assert not position.locator('b').count()
+    labels.click()
+    expect(p.locator('#workspace .bad')).to_contain_text('angle brackets')
+    p.fill('#movie-length','90')
+    p.set_input_files('#source-file',geo_file({'type':'LineString','coordinates':[[i/10,0] for i in range(400)]}))
+    expect(p.locator('#route-stop option')).to_have_count(401)
+    labels.click()
+    expect(p.locator('#workspace .bad')).to_contain_text('300 cues')
     p.fill('#waypoints','0,0\n0,95')
+    expect(stops).to_be_disabled()
+    expect(labels).to_be_disabled()
+    expect(position).to_be_empty()
+    assert p.get_attribute('#movie-position','aria-valuetext') is None
     expect(command('Render video')).to_be_disabled()
     p.fill('#waypoints','-1,0\n-1,0')
     expect(command('Render video')).to_be_disabled()
@@ -174,7 +213,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as scratch:
     expect(p.locator('#workspace .status').last).to_contain_text('222 km')
     p.set_input_files('#source-file',geo_file({'type':'FeatureCollection','features':[
         {'type':'Feature','geometry':{'type':'Point','coordinates':pair},'properties':{'name':name}}
-        for pair,name in [([0,0],'Start'),([1,1],'Middle'),([1,2],'End')]]}))
+        for pair,name in [([179,0],'Start'),([180,0],'Bridge & Bay'),([-179,0],'End')]]}))
     expect(p.locator('#workspace .status').last).to_contain_text('3 points')
     p.fill('#movie-length','2')
     p.fill('#movie-credit','Example survey')
@@ -183,6 +222,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as scratch:
         click('Save project')
     project = Path(scratch) / 'route.json'
     event.value.save_as(project)
+    assert 'route-stop' not in json.loads(project.read_bytes())['fields']
     p.fill('#waypoints','')
     p.set_input_files('#open-project',project)
     expect(p.locator('#workspace .status').last).to_contain_text('3 points')
@@ -190,7 +230,38 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as scratch:
     render(p,'flyover-video',False,[1280,720])
     p.select_option('#movie-resolution','small')
     assert p.locator('canvas').evaluate('c=>[c.width,c.height]') == [640,360]
-    render(p,'flyover-video',False,[640,360])
+    stops.select_option('1')
+    expect(position).to_contain_text('Bridge & Bay')
+    # Observe waypoint labels painted on the real encoder canvas.
+    p.locator('canvas').evaluate('''canvas=>{
+      const ctx=canvas.getContext('2d'), draw=ctx.fillText.bind(ctx);
+      canvas.labels=[];
+      ctx.fillText=(text,...args)=>{
+        if (['Start','Bridge & Bay','End'].includes(text)) canvas.labels.push(text);
+        draw(text,...args);
+      };
+    }''')
+    movie = render(p,'flyover-video',False,[640,360])
+    with p.expect_download() as event:
+        labels.click()
+    vtt = Path(event.value.path()).read_bytes()
+    assert vtt == (b'WEBVTT\n\n1\n00:00:00.000 --> 00:00:00.667\nStart\n\n'
+                   b'2\n00:00:00.667 --> 00:00:01.333\nBridge &amp; Bay\n\n'
+                   b'3\n00:00:01.333 --> 00:00:02.000\nEnd\n')
+    painted = p.locator('canvas').evaluate('c=>c.labels')
+    if len(painted) == 25:  # Initial seek followed by 24 WebCodecs frames
+        assert painted[1:] == ['Start']*8 + ['Bridge & Bay']*8 + ['End']*8
+    print('Waypoint labels painted including initial seek:', len(painted))
+    expect(p.locator('#output video')).to_be_visible()
+    p.goto(studio + '#captions')
+    p.set_input_files('#caption-media',{'name':'route.webm','mimeType':'video/webm','buffer':movie.read_bytes()})
+    expect(p.locator('#workspace video')).to_be_visible()
+    p.set_input_files('#subtitle-file',{'name':'route.vtt','mimeType':'text/vtt','buffer':vtt})
+    p.select_option('#cue-choice','1')
+    assert p.input_value('#cue-text') == 'Bridge & Bay'
+    with p.expect_download() as export:
+        click('Save WebVTT')
+    assert Path(export.value.path()).read_bytes() == vtt
     assert not outside and not errors, (outside, errors)
     browser.close()
     print('Local movie tests passed with synthetic inputs and no external requests.')
