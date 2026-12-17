@@ -1,6 +1,6 @@
 # Darby Tools
 
-**Take an hour back.** 80 browser tools for everyday tasks. Edit recordings, turn photos into a movie, prepare a lesson or sort out next week’s calendar. Choose a task, check the result, then save what you need. The browser processes your files locally. You can run the complete site on your computer without an account, an AI service or a build step.
+**Take an hour back.** 81 browser tools for everyday tasks. Edit recordings, turn photos into a movie, prepare a lesson or sort out next week’s calendar. Choose a task, check the result, then save what you need. The browser processes your files locally. You can run the complete site on your computer without an account, an AI service or a build step.
 
 ## Start locally
 
@@ -22,7 +22,7 @@ Star a card to add it to **My tools** on this device. Filter by category or comb
 
 ## Keep your work
 
-75 tools have **Save project** and **Open project**. Download the project before leaving the page. Reopen it in the same tool with the same version of the site. Projects are plain, unencrypted JSON files up to 4 MiB. Save finished exports separately.
+76 tools have **Save project** and **Open project**. Download the project before leaving the page. Reopen it in the same tool with the same version of the site. Projects are plain, unencrypted JSON files up to 4 MiB. Save finished exports separately.
 
 - A project can include names, letters, scripts, locations, imported text, filenames, selected settings and editable drafts. Remember that synced folders, operating system services and browser extensions can have their own data policies.
 - Photos, file attachments, audio and video need to be selected again. Keep originals and rendered files. Some tools save only options. For example, Ask My Files stores the query and Trim the Silence stores the pause settings.
@@ -58,9 +58,17 @@ Keep the tab visible while recording. Stop or cancel before leaving. Use media y
 2. Use **Lesson Handout** to prepare a vocabulary activity, then open **Study Cards** with your own question and answer pairs. Practice only the ones you missed.
 3. Open **Garden Notes**, log a planting and save the project. Reopen it later to add an observation and download an updated report.
 
+## Review an agent’s access with Kokeshi
+
+Open **Privacy → Kokeshi**, then choose **Try example**. A writing assistant starts with permission to draft a message. Its proposed profile would let it send messages without asking every time, among other changes. Choose **Show findings** to see the new permissions and questions to verify.
+
+For your own comparison, choose **Clear both** and describe the current setup. Select **Copy current to proposed**, then change the requested permissions. Leave unknown levels blank until you can verify them. Save an individual Kokeshi profile (UTF-8 JSON, up to 8 KiB), a Darby project with both sides, or a review report to print or share.
+
+Kokeshi compares eight declared permissions locally. It never contacts an agent, reads its actual settings or authorizes changes. Check exact scope separately, including destinations, file paths and spending caps. Keep credentials and raw configuration files out. Reports can disclose capabilities.
+
 ## Workshop directory
 
-These 69 tools share a local editor and project controls. The table links point to files in this source tree. Use the local site above to run them.
+These 70 tools share a local editor and project controls. The table links point to files in this source tree. Use the local site above to run them.
 
 | Category | Tool | What it does |
 | --- | --- | --- |
@@ -110,6 +118,7 @@ These 69 tools share a local editor and project controls. The table links point 
 | Planning | [Meeting Time Finder](public/workshop.html#meeting-finder) | Find overlapping hours in two time zones and save a calendar event for your chosen time. |
 | Planning | [Stream on a Schedule](public/workshop.html#stream-on-a-schedule) | Prepare a run sheet, a calendar reminder and a JSON plan. You start the broadcast yourself. |
 | Planning | [Workday Planner](public/workshop.html#workday-planner) | Count working days forward or backward, skipping your days off and listed holidays. |
+| Privacy | [Kokeshi](public/workshop.html#kokeshi) | Compare what an AI agent can do now with the access it wants next. Save a private review. |
 | Science | [Hold Still](public/workshop.html#hold-still) | Keep your phone or pointer steady for four seconds and see your game score. |
 | Science | [Mars Clock](public/workshop.html#mars-clock) | Compare Earth time with Mars time at two rover landing sites and a longitude you choose. |
 | Science | [Message Delay](public/workshop.html#message-delay) | Time a simulated message to the Moon or Mars. Watch it arrive here after a light-speed delay. |
@@ -172,7 +181,7 @@ python3 tests/everyday.py public/everyday --width 390
 python3 tests/compare.py
 python3 tests/creator_controls.py
 python3 tests/routes.py --media
-for suite in everyday_projects projects reading_files home family planning writing production recordings music player listening captions science experiments voice movies
+for suite in everyday_projects projects kokeshi reading_files home family planning writing production recordings music player listening captions science experiments voice movies
 do
   python3 "tests/$suite.py" || exit 1
 done
@@ -182,4 +191,4 @@ Run media checks one at a time on an idle machine. Install ffprobe and ffmpeg fo
 
 ## License
 
-Original software is available under [Apache License 2.0](LICENSE). Locally bundled fonts retain their own licenses. See [NOTICE.md](NOTICE.md).
+Original software is available under [Apache License 2.0](LICENSE). The embedded Kokeshi permission engine retains its MIT license. Locally bundled fonts retain their own licenses. See [NOTICE.md](NOTICE.md).

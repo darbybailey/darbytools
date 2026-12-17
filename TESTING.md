@@ -4,7 +4,7 @@ Run the commands in [README.md](README.md) with Python assertions enabled. Tests
 
 | Area | Local check | Result in Chromium or Node |
 | --- | --- | --- |
-| Static site | Serve under a URL prefix on loopback and reject outside requests. Check the default palette, match the JSON index, check favorites, search by task and keyboard, open all 80 pages at 320, 390 and 1280 pixels, return home, check the Audio to Video shortcut and compare the extension download with the served bytes. | Passed |
+| Static site | Serve under a URL prefix on loopback and reject outside requests. Check the default palette, match the JSON index, check favorites, search by task and keyboard, open all 81 pages at 320, 390 and 1280 pixels, return home, check the Audio to Video shortcut and compare the extension download with the served bytes. | Passed |
 | Everyday forms and files | Fourteen checks at each of 320, 390 and 1300 pixels. Include multiple text-file queries, six-meal rotation, duplicate volunteer names, separate bulletin edits, text export and clearing the session. | Passed |
 | Trim the Silence | Included in those fourteen checks. Reject invalid audio and excessive sizes. Preserve continuous audio, channel count and tones on each side of a quiet gap. | Passed |
 | CSV | Select fictional examples, match records by ID, reject invalid inputs, check the output hashes and inspect the exported report. | Passed |
@@ -18,6 +18,7 @@ Run the commands in [README.md](README.md) with Python assertions enabled. Tests
 | Test files in tests/ | What the checks exercise |
 | --- | --- |
 | catalog.cjs, projects.py, everyday_projects.py | Compare the generated cards and JSON index. Save and reopen the workshop defaults and six everyday project types. Exclude file controls, permission prompts and transient data. |
+| kokeshi.py | Compare eight permissions under synthetic profiles. Verify mixed changes, unknown choices, printed text, report exports, saved projects, the 8 KiB profile limit, invalid encodings and escaped duplicate keys. No agent or outside requests are required. |
 | reading_files.py | Check editable and rejected projects, exact duplicate hashes, photo lists, flash card retries, reading pace and local voice choice. |
 | home.py, family.py, listening.py | Scale quantities, preserve logs, check dates, restore family charts, mask map exports, change chapters, resume a bookmark, stop speech and test timers. |
 | planning.py, writing.py, production.py | Check bill totals, local calendar handling, time zones, schedules, editable drafts, song shares, large-print letters, script round trips and invalid input. |
