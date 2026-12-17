@@ -19,7 +19,18 @@
 </section>
 <div class="grid" id="cards"></div>
 </div>
-<div id="page" hidden><a class="back" href="#">Everyday tools</a><div id="title"></div><div id="root"></div>
+<div id="page" hidden><a class="back" href="#">Everyday tools</a><div id="title"></div>
+<details id="project">
+  <summary>Save or open a project</summary>
+  <p id="project-scope"></p>
+  <p>Keep the downloaded JSON private. It is unencrypted. Opening a project replaces this tool’s inputs and kept values in this tab. Time estimates stay separate.</p>
+  <div class="actions">
+    <button type="button" class="btn" id="save-project">Save project</button>
+    <label class="btn quiet file-open">Open project<input type="file" id="open-project" accept=".json,application/json"></label>
+  </div>
+  <p class="status" id="project-status" role="status"></p>
+</details>
+<div id="root"></div>
 <section id="estimate" hidden><h2>How much time did this save?</h2><p>Enter the minutes you saved. Your total counts each tool once and resets when you close or reload this tab.</p><div class="actions"><label for="minutes">Minutes</label><input id="minutes" value="0" type="number" min="0" max="1440" step="1"><button class="btn" id="record">Save estimate</button></div><p id="confirm" role="status"></p></section>
 </div></main>
 <noscript>This tool requires JavaScript in your browser.</noscript>
@@ -31,4 +42,5 @@
 <script src="./modules/bulletin-maker.js" data-key="bulletin-maker"></script>
 <script src="./modules/ask-my-files.js" data-key="ask-my-files"></script>
 <script src="./modules/trim-silence.js" data-key="trim-silence"></script>
-<script src="./shared/start.js"></script></body></html>
+<script src="./shared/start.js"></script>
+<script src="./projects.js"></script></body></html>
