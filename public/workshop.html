@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e1c">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob: data:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Darby Tools</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="workshop.css">
+</head>
+<body>
+<header><a class="wordmark" href="index.html" aria-label="Darby Tools home">Darby <span>Tools</span></a><nav><a href="index.html">All tools</a><a href="#project" id="draft-link">My project</a></nav></header>
+<main>
+  <div class="intro">
+    <p id="tool-category"></p>
+    <h1 id="tool-heading" tabindex="-1">Choose a tool</h1>
+    <p id="tool-description">Find a task in the <a href="index.html">tool catalog</a>.</p>
+  </div>
+  <noscript>Enable JavaScript in your browser to use these tools.</noscript>
+  <div id="workspace"></div>
+  <div id="output" tabindex="-1"></div>
+  <details id="project" hidden>
+    <summary>Save or open a project</summary>
+    <p>Download a local JSON file with your text, settings and editable draft. The file is unencrypted. Keep it private. Media, attachments and generated downloads stay separate. Select them again when you reopen the project.</p>
+    <div class="actions"><button id="save-project" class="btn">Save project</button><label class="btn quiet file-open">Open project<input type="file" id="open-project" accept=".json,application/json"></label></div>
+    <p class="status" role="status" id="project-status"></p>
+  </details>
+  <section id="related" hidden><h2>More tools</h2><div class="actions"></div></section>
+</main>
+<footer><span>© 2026 Pip Projects Inc.</span><a href="index.html#privacy">Your files stay on this device</a></footer>
+<script src="workshop.js"></script>
+<script src="everyday/shared/audio-core.js"></script>
+<script src="recordings.js"></script>
+<script src="writing.js"></script>
+<script src="planning.js"></script>
+<script src="home.js"></script>
+<script src="film.js"></script>
+<script src="movies.js"></script>
+<script src="music.js"></script>
+<script src="files.js"></script>
+<script src="learning.js"></script>
+<script src="family.js"></script>
+<script src="science.js"></script>
+<script src="production.js"></script>
+<script src="player.js"></script>
+<script src="listening.js"></script>
+<script src="voice.js"></script>
+<script src="experiments.js"></script>
+</body>
+</html>

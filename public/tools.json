@@ -1,0 +1,646 @@
+{
+  "format": "darby-catalog/1",
+  "license": "Apache-2.0",
+  "tools": [
+    {
+      "id": "audio-to-video",
+      "name": "Audio to Video",
+      "category": "Video",
+      "description": "Drop in audio, add a picture and title, then save a video for YouTube, Shorts or Reels.",
+      "href": "audio-to-video/index.html",
+      "project": null
+    },
+    {
+      "id": "trim-silence",
+      "name": "Trim the Silence",
+      "category": "Audio",
+      "description": "Shorten long pauses in a recording. Listen to the edit and save a new WAV file.",
+      "href": "everyday/index.html#trim-silence",
+      "project": "darby-everyday/1"
+    },
+    {
+      "id": "mic-check",
+      "name": "Mic Check",
+      "category": "Audio",
+      "description": "Record eight seconds of quiet and speech. Check your microphone for noise and clipping.",
+      "href": "creators/index.html#mic-check",
+      "project": null
+    },
+    {
+      "id": "ask-my-files",
+      "name": "Ask My Files",
+      "category": "Files",
+      "description": "Search text, Markdown and CSV files together. See each matching passage and its filename.",
+      "href": "everyday/index.html#ask-my-files",
+      "project": "darby-everyday/1"
+    },
+    {
+      "id": "what-changed",
+      "name": "What Changed?",
+      "category": "Files",
+      "description": "Compare two CSV files by ID. See which rows changed, appeared or went missing.",
+      "href": "what-changed/index.html",
+      "project": null
+    },
+    {
+      "id": "phone-call-helper",
+      "name": "Phone Call Helper",
+      "category": "Planning",
+      "description": "Write an opening line, questions and a checklist for a call you need to make.",
+      "href": "everyday/index.html#phone-call-helper",
+      "project": "darby-everyday/1"
+    },
+    {
+      "id": "this-weeks-food",
+      "name": "This Week’s Food",
+      "category": "Home",
+      "description": "Plan five or seven dinners and combine the ingredients into one shopping list.",
+      "href": "everyday/index.html#this-weeks-food",
+      "project": "darby-everyday/1"
+    },
+    {
+      "id": "bulletin-maker",
+      "name": "Bulletin Maker",
+      "category": "Writing",
+      "description": "Turn announcements into a printable bulletin and a shorter script to read aloud.",
+      "href": "everyday/index.html#bulletin-maker",
+      "project": "darby-everyday/1"
+    },
+    {
+      "id": "volunteer-schedule",
+      "name": "Volunteer Schedule",
+      "category": "Planning",
+      "description": "Rotate shifts across a team and prepare individual reminders to copy and send.",
+      "href": "everyday/index.html#volunteer-schedule",
+      "project": "darby-everyday/1"
+    },
+    {
+      "id": "go-live-kit",
+      "name": "X Live Desk",
+      "category": "Video",
+      "description": "Rehearse a show, record a local take and draft posts. You start the broadcast on X.",
+      "href": "creators/index.html#go-live-kit",
+      "project": null
+    },
+    {
+      "id": "x-skin",
+      "name": "X Skin",
+      "category": "Writing",
+      "description": "Try different colors, type sizes and sidebar settings for X. Download the optional Chrome extension.",
+      "href": "creators/index.html#x-skin",
+      "project": null
+    },
+    {
+      "id": "level-audio",
+      "name": "Level My Audio",
+      "category": "Audio",
+      "description": "Even out speech or adjust music volume. Compare the result and save a WAV.",
+      "href": "workshop.html#level-audio",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "show-on-autopilot",
+      "name": "Show on Autopilot",
+      "category": "Audio",
+      "description": "Shorten pauses and balance speech in one pass. Drop in the next episode to repeat.",
+      "href": "workshop.html#show-on-autopilot",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "clip-cutter",
+      "name": "Clip Cutter",
+      "category": "Audio",
+      "description": "Find the loudest part of a recording or choose a start and length. Save the clip.",
+      "href": "workshop.html#clip-cutter",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "picture-show",
+      "name": "Picture Show",
+      "category": "Video",
+      "description": "Arrange photos, add an optional soundtrack and save a slideshow movie.",
+      "href": "workshop.html#picture-show",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "flyover-video",
+      "name": "Flyover Video",
+      "category": "Video",
+      "description": "Animate waypoints or a GeoJSON route on a schematic grid and save a video.",
+      "href": "workshop.html#flyover-video",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "captions",
+      "name": "Captions",
+      "category": "Video",
+      "description": "Time your own words to a clip, adjust each caption and download SRT or WebVTT files.",
+      "href": "workshop.html#captions",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "reply-helper",
+      "name": "Reply Helper",
+      "category": "Writing",
+      "description": "Accept, decline, ask a question or buy time with a short, editable reply.",
+      "href": "workshop.html#reply-helper",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "lesson-handout",
+      "name": "Lesson Handout",
+      "category": "Learning",
+      "description": "Make a study guide, a matching quiz and a separate answer key from your vocabulary list.",
+      "href": "workshop.html#lesson-handout",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "invoice-reminders",
+      "name": "Invoice Reminders",
+      "category": "Planning",
+      "description": "See which invoices need a follow-up today and prepare individual reminder drafts.",
+      "href": "workshop.html#invoice-reminders",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "a-week-of-posts",
+      "name": "A Week of Posts",
+      "category": "Writing",
+      "description": "Plan seven short posts around one offer, with prompts for your own photos.",
+      "href": "workshop.html#a-week-of-posts",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "recipe-card-reader",
+      "name": "Recipe Card Reader",
+      "category": "Home",
+      "description": "Scale a typed recipe and follow one step at a time, with optional on-device speech.",
+      "href": "workshop.html#recipe-card-reader",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "garden-notes",
+      "name": "Garden Notes",
+      "category": "Home",
+      "description": "Log what you planted, record observations and see when to check each plant again.",
+      "href": "workshop.html#garden-notes",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "audiobook-ready",
+      "name": "Audiobook Ready",
+      "category": "Audio",
+      "description": "Check narration against your level targets. Save the measurements and an adjusted WAV.",
+      "href": "workshop.html#audiobook-ready",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "book-to-audiobook",
+      "name": "Book to Audiobook",
+      "category": "Audio",
+      "description": "Listen to a manuscript on this device. Jump by chapter and save your place in a project.",
+      "href": "workshop.html#book-to-audiobook",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "hold-line",
+      "name": "Hold Line",
+      "category": "Audio",
+      "description": "Turn a recording into a 10, 15, 30 or 90 second loop. Preview it before you save.",
+      "href": "workshop.html#hold-line",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "noise-cleaner",
+      "name": "Noise Cleaner",
+      "category": "Audio",
+      "description": "Reduce steady 50 or 60 Hz hum and high-frequency hiss. Compare your audio before saving.",
+      "href": "workshop.html#noise-cleaner",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "phone-greeting",
+      "name": "Phone Greeting",
+      "category": "Audio",
+      "description": "Trim the edges of a greeting and convert it to an 8 or 16 kHz mono WAV.",
+      "href": "workshop.html#phone-greeting",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "sermon-ready",
+      "name": "Sermon Ready",
+      "category": "Audio",
+      "description": "Balance a sermon excerpt, shorten long gaps and mark reflective pauses to keep.",
+      "href": "workshop.html#sermon-ready",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "speech-you-can-see",
+      "name": "Speech You Can See",
+      "category": "Audio",
+      "description": "Watch a live waveform and estimate pitch and sound level. Save a summary without audio.",
+      "href": "workshop.html#speech-you-can-see",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "walk-and-talk",
+      "name": "Walk and Talk",
+      "category": "Audio",
+      "description": "Time a walking voice memo and mark moments to revisit. Save your recording and timestamps.",
+      "href": "workshop.html#walk-and-talk",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "memory-keeper",
+      "name": "Memory Keeper",
+      "category": "Files",
+      "description": "Check your files for exact duplicates and save an inventory with SHA-256 hashes.",
+      "href": "workshop.html#memory-keeper",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "paperwork-reader",
+      "name": "Paperwork Reader",
+      "category": "Files",
+      "description": "Pull possible dates, amounts and requests from pasted text, with the original line numbers.",
+      "href": "workshop.html#paperwork-reader",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "photo-sorter",
+      "name": "Photo Sorter",
+      "category": "Files",
+      "description": "Review pictures by date, name or size and choose a set to export as a list.",
+      "href": "workshop.html#photo-sorter",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "bedtime-list",
+      "name": "Bedtime List",
+      "category": "Home",
+      "description": "Set down tomorrow’s tasks, choose what comes first and check things off in the morning.",
+      "href": "workshop.html#bedtime-list",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "bedtime-story",
+      "name": "Bedtime Story",
+      "category": "Home",
+      "description": "Read your own story or one of three originals with an optional device voice and sleep timer.",
+      "href": "workshop.html#bedtime-story",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "family-map-through-time",
+      "name": "Family Map Through Time",
+      "category": "Home",
+      "description": "Plot family events by date. Step through a world map and export a selected period.",
+      "href": "workshop.html#family-map-through-time",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "fan-chart",
+      "name": "Fan Chart",
+      "category": "Home",
+      "description": "Draw four generations from typed names or a GEDCOM file. Save a printable chart.",
+      "href": "workshop.html#fan-chart",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "move",
+      "name": "Move",
+      "category": "Home",
+      "description": "Take a 5, 10 or 15 minute break with your own movement cues and optional spoken prompts.",
+      "href": "workshop.html#move",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "outside-minutes",
+      "name": "Outside Minutes",
+      "category": "Home",
+      "description": "Log time outdoors and see your seven daily totals for any week, without tracking location.",
+      "href": "workshop.html#outside-minutes",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "record-a-relative",
+      "name": "Record a Relative",
+      "category": "Home",
+      "description": "Guide a short family interview with prompts. Keep a recording and a timed question list.",
+      "href": "workshop.html#record-a-relative",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "routine-builder",
+      "name": "Routine Builder",
+      "category": "Home",
+      "description": "Turn your own steps into a timed sequence. Follow the countdown or print a plan.",
+      "href": "workshop.html#routine-builder",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "voice-journal",
+      "name": "Voice Journal",
+      "category": "Home",
+      "description": "Write a dated entry or record a short reflection. Save the text and audio separately.",
+      "href": "workshop.html#voice-journal",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "class-and-meeting-notes",
+      "name": "Class and Meeting Notes",
+      "category": "Learning",
+      "description": "Organize typed notes, decisions and questions. Group follow-up tasks by owner.",
+      "href": "workshop.html#class-and-meeting-notes",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "feedback-helper",
+      "name": "Feedback Helper",
+      "category": "Learning",
+      "description": "Expand your own comment codes into individual feedback drafts with the marks you entered.",
+      "href": "workshop.html#feedback-helper",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "kids-read-along",
+      "name": "Kids’ Read-Along",
+      "category": "Learning",
+      "description": "Turn a few sentences into large word buttons. Tap a word to practice it aloud.",
+      "href": "workshop.html#kids-read-along",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "parent-note",
+      "name": "Parent Note",
+      "category": "Learning",
+      "description": "Turn a classroom observation and a next step into a short note for a family.",
+      "href": "workshop.html#parent-note",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "read-it-aloud",
+      "name": "Read It Aloud",
+      "category": "Learning",
+      "description": "Listen to pasted text one passage at a time using an available local device voice.",
+      "href": "workshop.html#read-it-aloud",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "reading-pacer",
+      "name": "Reading Pacer",
+      "category": "Learning",
+      "description": "Read in short groups of words at your own speed. Pause, step back or change the pace.",
+      "href": "workshop.html#reading-pacer",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "study-cards",
+      "name": "Study Cards",
+      "category": "Learning",
+      "description": "Turn question and answer pairs into flash cards. Repeat the ones you missed.",
+      "href": "workshop.html#study-cards",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "play-an-instrument",
+      "name": "Play an Instrument",
+      "category": "Music",
+      "description": "Learn an eight-note tune, then play and save your own melody on a one-octave keyboard.",
+      "href": "workshop.html#play-an-instrument",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "say-my-name",
+      "name": "Say My Name",
+      "category": "Music",
+      "description": "Turn the letters of a name into a melody and make a pronunciation card.",
+      "href": "workshop.html#say-my-name",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "shop-music",
+      "name": "Shop Music",
+      "category": "Music",
+      "description": "Play your own audio in order or shuffle it. Save the queue and reconnect your files later.",
+      "href": "workshop.html#shop-music",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "sing-along",
+      "name": "Sing Along",
+      "category": "Music",
+      "description": "Fit your own words to a tune. Follow the highlighted words and save a timed lyric file.",
+      "href": "workshop.html#sing-along",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "song-paperwork",
+      "name": "Song Paperwork",
+      "category": "Music",
+      "description": "Check that song splits add to 100% and make a worksheet with your registration checklist.",
+      "href": "workshop.html#song-paperwork",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "song-starter",
+      "name": "Song Starter",
+      "category": "Music",
+      "description": "Set your words to a chord progression. Hear a backing track and download a chord sheet.",
+      "href": "workshop.html#song-starter",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "sound-keyboard",
+      "name": "Sound Keyboard",
+      "category": "Music",
+      "description": "Tap a beat on eight drum pads. Swap in your own WAV sounds and save a loop.",
+      "href": "workshop.html#sound-keyboard",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "bill-minder",
+      "name": "Bill Minder",
+      "category": "Planning",
+      "description": "Build a dated checklist of one-time, weekly and monthly bills with a total for the period.",
+      "href": "workshop.html#bill-minder",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "family-calendar-brief",
+      "name": "Family Calendar Brief",
+      "category": "Planning",
+      "description": "Turn a local calendar file into a seven-day message with times and places.",
+      "href": "workshop.html#family-calendar-brief",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "meeting-finder",
+      "name": "Meeting Time Finder",
+      "category": "Planning",
+      "description": "Find overlapping hours in two time zones and save a calendar event for your chosen time.",
+      "href": "workshop.html#meeting-finder",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "stream-on-a-schedule",
+      "name": "Stream on a Schedule",
+      "category": "Planning",
+      "description": "Prepare a run sheet, a calendar reminder and a JSON plan. You start the broadcast yourself.",
+      "href": "workshop.html#stream-on-a-schedule",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "workday-planner",
+      "name": "Workday Planner",
+      "category": "Planning",
+      "description": "Count working days forward or backward, skipping your days off and listed holidays.",
+      "href": "workshop.html#workday-planner",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "hold-still",
+      "name": "Hold Still",
+      "category": "Science",
+      "description": "Keep your phone or pointer steady for four seconds and see your game score.",
+      "href": "workshop.html#hold-still",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "mars-clock",
+      "name": "Mars Clock",
+      "category": "Science",
+      "description": "Compare Earth time with Mars time at two rover landing sites and a longitude you choose.",
+      "href": "workshop.html#mars-clock",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "message-delay",
+      "name": "Message Delay",
+      "category": "Science",
+      "description": "Time a simulated message to the Moon or Mars. Watch it arrive here after a light-speed delay.",
+      "href": "workshop.html#message-delay",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "moon-clock",
+      "name": "Moon Clock",
+      "category": "Science",
+      "description": "See the Moon’s phase, estimated rise and set times, and solar hour at Tranquility Base.",
+      "href": "workshop.html#moon-clock",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "shake-together",
+      "name": "Shake Together",
+      "category": "Science",
+      "description": "Take turns filling a bar with six taps or gentle tilts. Save a local score sheet.",
+      "href": "workshop.html#shake-together",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "walk-on-the-moon",
+      "name": "Walk on the Moon",
+      "category": "Science",
+      "description": "See how much of Earth, the Moon and Mars you would cover with the same walk.",
+      "href": "workshop.html#walk-on-the-moon",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "your-voice-on-mars",
+      "name": "Your Voice on Mars",
+      "category": "Science",
+      "description": "Record a short sentence, hear a Mars sound simulation and save the result as WAV.",
+      "href": "workshop.html#your-voice-on-mars",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "day-off-switch",
+      "name": "Day Off Switch",
+      "category": "Writing",
+      "description": "Prepare email and chat away messages, a calendar block to copy and a sign-off checklist.",
+      "href": "workshop.html#day-off-switch",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "escape-plan",
+      "name": "Escape Plan",
+      "category": "Writing",
+      "description": "Turn one repeated chore into a reusable checklist or a brief for an assistant.",
+      "href": "workshop.html#escape-plan",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "let-it-go",
+      "name": "Let It Go",
+      "category": "Writing",
+      "description": "Sort a private list into next steps, later tasks and requests for help. Leave dropped items out.",
+      "href": "workshop.html#let-it-go",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "post-everywhere",
+      "name": "Post Everywhere",
+      "category": "Writing",
+      "description": "Adapt one announcement for a short post, a longer caption and an email. Copy them yourself.",
+      "href": "workshop.html#post-everywhere",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "review-replies",
+      "name": "Review Replies",
+      "category": "Writing",
+      "description": "Draft a public thank-you or service follow-up using one detail you choose to share.",
+      "href": "workshop.html#review-replies",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "script-desk",
+      "name": "Script Desk",
+      "category": "Writing",
+      "description": "Edit a Fountain screenplay, jump to scenes, count words and save a local .fountain file.",
+      "href": "workshop.html#script-desk",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "show-notes",
+      "name": "Show Notes",
+      "category": "Writing",
+      "description": "Format episode notes and check that your chapter times fit the recording.",
+      "href": "workshop.html#show-notes",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "speak-a-letter",
+      "name": "Speak a Letter",
+      "category": "Writing",
+      "description": "Type or use your keyboard’s dictation. Edit a letter and print it in regular or large type.",
+      "href": "workshop.html#speak-a-letter",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "story-starter",
+      "name": "Story Starter",
+      "category": "Writing",
+      "description": "Put life events in order, keep sources beside them and prepare family interview questions.",
+      "href": "workshop.html#story-starter",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "voicemail-list",
+      "name": "Voicemail List",
+      "category": "Writing",
+      "description": "Turn typed message slips into a callback queue using the priorities you assign.",
+      "href": "workshop.html#voicemail-list",
+      "project": "darby-tools/1"
+    },
+    {
+      "id": "write-like-me",
+      "name": "Write Like Me",
+      "category": "Writing",
+      "description": "Measure sentence and paragraph length in your writing and make an editable style guide.",
+      "href": "workshop.html#write-like-me",
+      "project": "darby-tools/1"
+    }
+  ]
+}

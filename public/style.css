@@ -79,3 +79,30 @@ footer a:hover { color: var(--gold); text-decoration: underline }
   footer a:first-of-type::before { content: none }
 }
 .open svg { width: 14px; height: 14px; vertical-align: -.13em; stroke-width: 1.75 }
+
+/* Category navigation and device-local favorites. */
+header { margin-bottom: 26px }
+#shelves { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:26px }
+#shelves label,.tip,#pin-status { color:var(--muted);font-size:.9rem }
+#shelves label { font-weight:600 }
+#shelves select,#saved-only { background:var(--card); color:var(--cream); font:inherit; font-size:.94rem; padding:9px 12px; border:1px solid #61657b; border-radius:10px; cursor:pointer; min-height:44px }
+#saved-only[aria-pressed="true"],#shelves select:hover,#saved-only:hover { color:var(--gold); border-color:var(--gold) }
+#saved-count { color:var(--gold); margin-left:5px }
+.tip { margin-left:auto }
+#pin-status:not(:empty) { margin-bottom:18px }
+.tile { position:relative; display:flex; min-width:0 }
+.tile .card { flex:1; min-width:0; overflow-wrap:anywhere }
+.pin { display:grid; place-items:center; width:44px; height:44px; padding:0; position:absolute; top:19px; right:14px; background:transparent; border-color:transparent; color:#b4b2bb }
+.pin svg { width:19px; height:19px; stroke-width:1.6 }
+.pin:hover,.pin[aria-pressed="true"] { color:var(--gold) }
+.pin[aria-pressed="true"] svg { fill:currentColor }
+.tile:has(.pin) .card:hover { transform:none }
+@media(max-width:800px){ .tip { margin-left:0; width:100% } }
+@media(max-width:540px){
+  #shelves { gap:8px; margin-bottom:20px }
+  #shelves label { position:absolute; clip-path:inset(50%) }
+  #shelves select,#saved-only { flex:auto; padding:8px; font-size:.88rem }
+  .tip { font-size:.82rem }
+  header { margin-bottom:16px }
+  .pin { top:14px;right:12px }
+}

@@ -27,73 +27,496 @@
       <span id="count" role="status"></span>
     </div>
   </header>
+  <nav id="shelves" hidden aria-label="Filter tools">
+    <label for="category">Browse</label>
+    <select id="category"><option value="">All categories</option></select>
+    <button type="button" id="saved-only" aria-pressed="false">My tools <span id="saved-count">0</span></button>
+    <span class="tip">Use the stars to save favorites on this device.</span>
+  </nav>
+  <p id="pin-status" role="status"></p>
   <section class="grid" id="tools" aria-label="Browser tools">
-    <a class="card" href="audio-to-video/index.html" data-words="mp3 wav music podcast recording sound portrait video instagram waveform">
+    <a class="card" data-category="Video" href="audio-to-video/index.html" data-words="mp3 wav music podcast recording sound portrait video instagram waveform">
       <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="15" r="3"/></svg></span>
       <h2>Audio to Video</h2>
       <p>Drop in audio, add a picture and title, then save a video for YouTube, Shorts or Reels.</p>
       <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
     </a>
-    <a class="card" href="everyday/index.html#trim-silence" data-words="cut remove quiet gaps audio mp3 podcast speech">
+    <a class="card" data-category="Audio" href="everyday/index.html#trim-silence" data-words="cut remove quiet gaps audio mp3 podcast speech">
       <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 16V20M6 12V24M10 6V30M14 13V23M18 17V19M22 17V19M26 11V25M30 7V29M34 15V21"/></svg></span>
       <h2>Trim the Silence</h2>
       <p>Shorten long pauses in a recording. Listen to the edit and save a new WAV file.</p>
       <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
     </a>
-    <a class="card" href="creators/index.html#mic-check" data-words="audio test levels volume sound">
+    <a class="card" data-category="Audio" href="creators/index.html#mic-check" data-words="audio test levels volume sound">
       <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="12" y="3" width="12" height="19" rx="6"/><path d="M7 15Q7 27 18 27Q29 27 29 15M18 27V33M12 33H24"/></svg></span>
       <h2>Mic Check</h2>
       <p>Record eight seconds of quiet and speech. Check your microphone for noise and clipping.</p>
       <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
     </a>
-    <a class="card" href="everyday/index.html#ask-my-files" data-words="find words notes documents txt md phrase">
+    <a class="card" data-category="Files" href="everyday/index.html#ask-my-files" data-words="find words notes documents txt md phrase">
       <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M19 28H5V3H21L27 9V13M20 3V10H27M10 11H16M10 16H14M27 26L33 32"/><circle cx="22" cy="21" r="7"/></svg></span>
       <h2>Ask My Files</h2>
       <p>Search text, Markdown and CSV files together. See each matching passage and its filename.</p>
       <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
     </a>
-    <a class="card" href="what-changed/index.html" data-words="diff spreadsheet list data report new deleted removed table">
+    <a class="card" data-category="Files" href="what-changed/index.html" data-words="diff spreadsheet list data report new deleted removed table">
       <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="5" width="30" height="26" rx="3"/><path d="M3 13H33M16 13V31M8 22H11M21 22H28M24.5 18V26"/></svg></span>
       <h2>What Changed?</h2>
       <p>Compare two CSV files by ID. See which rows changed, appeared or went missing.</p>
       <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
     </a>
-    <a class="card" href="everyday/index.html#phone-call-helper" data-words="conversation notes prepare script telephone appointment">
+    <a class="card" data-category="Planning" href="everyday/index.html#phone-call-helper" data-words="conversation notes prepare script telephone appointment">
       <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 5L11 4L15 13L11 17Q14 22 19 25L23 21L32 25L31 31C18 35 1 18 5 5ZM20 5H31M20 10H28M20 15H25"/></svg></span>
       <h2>Phone Call Helper</h2>
       <p>Write an opening line, questions and a checklist for a call you need to make.</p>
       <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
     </a>
-    <a class="card" href="everyday/index.html#this-weeks-food" data-words="meal plan groceries grocery menu recipes dinner">
+    <a class="card" data-category="Home" href="everyday/index.html#this-weeks-food" data-words="meal plan groceries grocery menu recipes dinner">
       <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 17H33Q30 31 18 31Q6 31 3 17ZM13 31H23M10 12C7 9 13 7 10 4M18 12C15 9 21 7 18 4M26 12C23 9 29 7 26 4"/></svg></span>
       <h2>This Week’s Food</h2>
       <p>Plan five or seven dinners and combine the ingredients into one shopping list.</p>
       <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
     </a>
-    <a class="card" href="everyday/index.html#bulletin-maker" data-words="news community newsletter church print speaking">
+    <a class="card" data-category="Writing" href="everyday/index.html#bulletin-maker" data-words="news community newsletter church print speaking">
       <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 4H27V28Q27 32 31 32H8Q4 32 4 28ZM27 11H33V29Q33 32 31 32M9 10H22M9 16H15V23H9ZM19 16H22M19 22H22"/></svg></span>
       <h2>Bulletin Maker</h2>
       <p>Turn announcements into a printable bulletin and a shorter script to read aloud.</p>
       <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
     </a>
-    <a class="card" href="everyday/index.html#volunteer-schedule" data-words="calendar people rota roster dates team organize">
+    <a class="card" data-category="Planning" href="everyday/index.html#volunteer-schedule" data-words="calendar people rota roster dates team organize">
       <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="7" width="28" height="24" rx="3"/><path d="M11 4V11M25 4V11M4 15H32M12 22L16 26L24 19"/></svg></span>
       <h2>Volunteer Schedule</h2>
       <p>Rotate shifts across a team and prepare individual reminders to copy and send.</p>
       <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
     </a>
-    <a class="card" href="creators/index.html#go-live-kit" data-words="twitter livestream camera stream capture video screen">
+    <a class="card" data-category="Video" href="creators/index.html#go-live-kit" data-words="twitter livestream camera stream capture video screen">
       <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="3"/><path d="M12 11Q5 18 12 25M24 11Q31 18 24 25M8 6Q-3 18 8 30M28 6Q39 18 28 30"/></svg></span>
       <h2>X Live Desk</h2>
       <p>Rehearse a show, record a local take and draft posts. You start the broadcast on X.</p>
       <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
     </a>
-    <a class="card" href="creators/index.html#x-skin" data-words="twitter font style theme social browser rose pink">
+    <a class="card" data-category="Writing" href="creators/index.html#x-skin" data-words="twitter font style theme social browser rose pink">
       <span class="icon"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 8H8M16 8H32M4 18H20M28 18H32M4 28H12M20 28H32"/><circle cx="12" cy="8" r="4"/><circle cx="24" cy="18" r="4"/><circle cx="16" cy="28" r="4"/></svg></span>
       <h2>X Skin</h2>
       <p>Try different colors, type sizes and sidebar settings for X. Download the optional Chrome extension.</p>
       <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
     </a>
+    <!-- catalog start -->
+    <a class="card" href="workshop.html#level-audio" data-category="Audio" data-words="volume sound balance quiet rms dynamic podcast">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-9v4"/></svg></span>
+      <h2>Level My Audio</h2>
+      <p>Even out speech or adjust music volume. Compare the result and save a WAV.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#show-on-autopilot" data-category="Audio" data-words="podcast episode trim voice volume level automatic">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 1 1 6 0v6a3 3 0 1 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></span>
+      <h2>Show on Autopilot</h2>
+      <p>Shorten pauses and balance speech in one pass. Drop in the next episode to repeat.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#clip-cutter" data-category="Audio" data-words="sound audio cut extract segment highlights">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 1 1-6 0a3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M8 8l13 13M8 16L21 3"/></svg></span>
+      <h2>Clip Cutter</h2>
+      <p>Find the loudest part of a recording or choose a start and length. Save the clip.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#picture-show" data-category="Video" data-words="pictures images album montage photo audio video slideshow music film">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3ZM3 17l6-6 4 4 3-3 5 5M14 8h1"/></svg></span>
+      <h2>Picture Show</h2>
+      <p>Arrange photos, add an optional soundtrack and save a slideshow movie.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#flyover-video" data-category="Video" data-words="flight movie map coordinates replay route animation line travel GeoJSON">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15M15 6v15"/></svg></span>
+      <h2>Flyover Video</h2>
+      <p>Animate waypoints or a GeoJSON route on a schematic grid and save a video.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#captions" data-category="Video" data-words="subtitle captions timecode audio transcript video text srt vtt">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13h-9l-6 4v-4H3V4ZM7 9h10M7 13h6"/></svg></span>
+      <h2>Captions</h2>
+      <p>Time your own words to a clip, adjust each caption and download SRT or WebVTT files.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#reply-helper" data-category="Writing" data-words="email text respond postpone polite invitation request delay">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13h-9l-6 4v-4H3V4ZM7 9h10M7 13h6"/></svg></span>
+      <h2>Reply Helper</h2>
+      <p>Accept, decline, ask a question or buy time with a short, editable reply.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#lesson-handout" data-category="Learning" data-words="education lesson teacher quiz test study school class print worksheet definitions">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1ZM12 6v14"/></svg></span>
+      <h2>Lesson Handout</h2>
+      <p>Make a study guide, a matching quiz and a separate answer key from your vocabulary list.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#invoice-reminders" data-category="Planning" data-words="billing client payment overdue email outstanding accounts due">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0M5 12h.5m13 0h.5"/></svg></span>
+      <h2>Invoice Reminders</h2>
+      <p>See which invoices need a follow-up today and prepare individual reminder drafts.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#a-week-of-posts" data-category="Writing" data-words="social media business campaign marketing promotion week caption drafts">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v15H3ZM7 3v5m10-5v5M3 11h18M7 16h2m5 0h2"/></svg></span>
+      <h2>A Week of Posts</h2>
+      <p>Plan seven short posts around one offer, with prompts for your own photos.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#recipe-card-reader" data-category="Home" data-words="cooking bake kitchen ingredients fractions portions servings food meals">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20Q20 20 12 20Q4 20 2 12ZM8 21h8M7 8c-2-2 2-3 0-5m5 5c-2-2 2-3 0-5m5 5c-2-2 2-3 0-5"/></svg></span>
+      <h2>Recipe Card Reader</h2>
+      <p>Scale a typed recipe and follow one step at a time, with optional on-device speech.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#garden-notes" data-category="Home" data-words="seed plot outdoor plants gardening garden journal follow up date">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8Q2 14 3 5q9 0 9 8 0-10 9-10 0 9-9 10M5 21h14"/></svg></span>
+      <h2>Garden Notes</h2>
+      <p>Log what you planted, record observations and see when to check each plant again.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#audiobook-ready" data-category="Audio" data-words="narrator chapter audiobook rms peak voice">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1ZM12 6v14"/></svg></span>
+      <h2>Audiobook Ready</h2>
+      <p>Check narration against your level targets. Save the measurements and an adjusted WAV.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#book-to-audiobook" data-category="Audio" data-words="book audiobook author narration read aloud local voice text manuscript markdown chapter bookmark">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1ZM12 6v14"/></svg></span>
+      <h2>Book to Audiobook</h2>
+      <p>Listen to a manuscript on this device. Jump by chapter and save your place in a project.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#hold-line" data-category="Audio" data-words="telephone waiting music business hold">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 7v6l4 2"/></svg></span>
+      <h2>Hold Line</h2>
+      <p>Turn a recording into a 10, 15, 30 or 90 second loop. Preview it before you save.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#noise-cleaner" data-category="Audio" data-words="audio cleanup hiss hum filter noise">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-9v4"/></svg></span>
+      <h2>Noise Cleaner</h2>
+      <p>Reduce steady 50 or 60 Hz hum and high-frequency hiss. Compare your audio before saving.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#phone-greeting" data-category="Audio" data-words="office voicemail menu ivr phone mono">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h5l2 5-3 3q1 3 5 5l3-3 5 2v5Q6 23 4 3Z"/></svg></span>
+      <h2>Phone Greeting</h2>
+      <p>Trim the edges of a greeting and convert it to an 8 or 16 kHz mono WAV.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#sermon-ready" data-category="Audio" data-words="church recording talk message speech sermon">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 1 1 6 0v6a3 3 0 1 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></span>
+      <h2>Sermon Ready</h2>
+      <p>Balance a sermon excerpt, shorten long gaps and mark reflective pauses to keep.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#speech-you-can-see" data-category="Audio" data-words="microphone pitch loudness frequency voice waveform meter volume">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-9v4"/></svg></span>
+      <h2>Speech You Can See</h2>
+      <p>Watch a live waveform and estimate pitch and sound level. Save a summary without audio.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#walk-and-talk" data-category="Audio" data-words="outside field recorder notebook walking ideas">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 7v6l4 2"/></svg></span>
+      <h2>Walk and Talk</h2>
+      <p>Time a walking voice memo and mark moments to revisit. Save your recording and timestamps.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#memory-keeper" data-category="Files" data-words="backup archive match exact file compare list digest checksum verify">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h7l3 3h10v12H2ZM2 11h20"/></svg></span>
+      <h2>Memory Keeper</h2>
+      <p>Check your files for exact duplicates and save an inventory with SHA-256 hashes.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#paperwork-reader" data-category="Files" data-words="letter deadline appointment dollar amount extract dates payments">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6M9 16h4"/></svg></span>
+      <h2>Paperwork Reader</h2>
+      <p>Pull possible dates, amounts and requests from pasted text, with the original line numbers.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#photo-sorter" data-category="Files" data-words="camera gallery file sort image folder photos pictures album selection">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2ZM16 13a4 4 0 1 1-8 0a4 4 0 1 1 8 0"/></svg></span>
+      <h2>Photo Sorter</h2>
+      <p>Review pictures by date, name or size and choose a set to export as a list.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#bedtime-list" data-category="Home" data-words="sleep to do task list journal priorities reminders morning checklist">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></span>
+      <h2>Bedtime List</h2>
+      <p>Set down tomorrow’s tasks, choose what comes first and check things off in the morning.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#bedtime-story" data-category="Home" data-words="story time night sleep reading storybook family voice children read aloud">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></span>
+      <h2>Bedtime Story</h2>
+      <p>Read your own story or one of three originals with an optional device voice and sleep timer.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#family-map-through-time" data-category="Home" data-words="family genealogy history geographic timeline latitude longitude place map GeoJSON">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15M15 6v15"/></svg></span>
+      <h2>Family Map Through Time</h2>
+      <p>Plot family events by date. Step through a world map and export a selected period.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#fan-chart" data-category="Home" data-words="genealogy family history ancestors pedigree heritage grandparents tree">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M2 20a6 6 0 0 1 12 0M15 5q6 3 0 6M17 14q4 1 5 6"/></svg></span>
+      <h2>Fan Chart</h2>
+      <p>Draw four generations from typed names or a GEDCOM file. Save a printable chart.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#move" data-category="Home" data-words="time movement rest pause timer break audio gentle minutes reminder">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 7v6l4 2"/></svg></span>
+      <h2>Move</h2>
+      <p>Take a 5, 10 or 15 minute break with your own movement cues and optional spoken prompts.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#outside-minutes" data-category="Home" data-words="outside walk yard outdoors nature time outside garden week">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg></span>
+      <h2>Outside Minutes</h2>
+      <p>Log time outdoors and see your seven daily totals for any week, without tracking location.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#record-a-relative" data-category="Home" data-words="family oral history voice recording memory interview">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M2 20a6 6 0 0 1 12 0M15 5q6 3 0 6M17 14q4 1 5 6"/></svg></span>
+      <h2>Record a Relative</h2>
+      <p>Guide a short family interview with prompts. Keep a recording and a timed question list.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#routine-builder" data-category="Home" data-words="schedule minute second routine timer household focus routine blocks">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 7v6l4 2"/></svg></span>
+      <h2>Routine Builder</h2>
+      <p>Turn your own steps into a timed sequence. Follow the countdown or print a plan.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#voice-journal" data-category="Home" data-words="journal diary voice memo typed notes private">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1ZM12 6v14"/></svg></span>
+      <h2>Voice Journal</h2>
+      <p>Write a dated entry or record a short reflection. Save the text and audio separately.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#class-and-meeting-notes" data-category="Learning" data-words="agenda meeting minutes class lecture homework action items assignments recap">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M2 20a6 6 0 0 1 12 0M15 5q6 3 0 6M17 14q4 1 5 6"/></svg></span>
+      <h2>Class and Meeting Notes</h2>
+      <p>Organize typed notes, decisions and questions. Group follow-up tasks by owner.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#feedback-helper" data-category="Learning" data-words="teacher grading scores comment bank classroom rubric student bulk">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H3v17h17V10M7 11l4 4 10-11"/></svg></span>
+      <h2>Feedback Helper</h2>
+      <p>Expand your own comment codes into individual feedback drafts with the marks you entered.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#kids-read-along" data-category="Learning" data-words="children phonics literacy listen local voice school reading word">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-8 8 7-1 12 7c5-8 20 1 0 14Z"/></svg></span>
+      <h2>Kids’ Read-Along</h2>
+      <p>Turn a few sentences into large word buttons. Tap a word to practice it aloud.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#parent-note" data-category="Learning" data-words="family letter school classroom teacher communication progress">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M2 20a6 6 0 0 1 12 0M15 5q6 3 0 6M17 14q4 1 5 6"/></svg></span>
+      <h2>Parent Note</h2>
+      <p>Turn a classroom observation and a next step into a short note for a family.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#read-it-aloud" data-category="Learning" data-words="listen reading speaker voice text speech">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1ZM12 6v14"/></svg></span>
+      <h2>Read It Aloud</h2>
+      <p>Listen to pasted text one passage at a time using an available local device voice.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#reading-pacer" data-category="Learning" data-words="focus reading wpm teleprompter timing practice presentation">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 7v6l4 2"/></svg></span>
+      <h2>Reading Pacer</h2>
+      <p>Read in short groups of words at your own speed. Pause, step back or change the pace.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#study-cards" data-category="Learning" data-words="quiz study review flashcards teaching recall exam">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1ZM12 6v14"/></svg></span>
+      <h2>Study Cards</h2>
+      <p>Turn question and answer pairs into flash cards. Repeat the ones you missed.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#play-an-instrument" data-category="Music" data-words="piano lesson practice melody flute MIDI synth">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5L21 3V15M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M21 15a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg></span>
+      <h2>Play an Instrument</h2>
+      <p>Learn an eight-note tune, then play and save your own melody on a one-octave keyboard.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#say-my-name" data-category="Music" data-words="name music melody pronunciation spelling phonetic gift second verse MIDI">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-8 8 7-1 12 7c5-8 20 1 0 14Z"/></svg></span>
+      <h2>Say My Name</h2>
+      <p>Turn the letters of a name into a melody and make a pronunciation card.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#shop-music" data-category="Music" data-words="playlist shop store background tracks local mp3 player queue shuffle repeat m3u wav">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5L21 3V15M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M21 15a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg></span>
+      <h2>Shop Music</h2>
+      <p>Play your own audio in order or shuffle it. Save the queue and reconnect your files later.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#sing-along" data-category="Music" data-words="karaoke subtitles SRT sing practice words lyrics soundtrack">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 1 1 6 0v6a3 3 0 1 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></span>
+      <h2>Sing Along</h2>
+      <p>Fit your own words to a tune. Follow the highlighted words and save a timed lyric file.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#song-paperwork" data-category="Music" data-words="music collaboration songwriters credits splits contributor registration checklist">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5L21 3V15M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M21 15a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg></span>
+      <h2>Song Paperwork</h2>
+      <p>Check that song splits add to 100% and make a worksheet with your registration checklist.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#song-starter" data-category="Music" data-words="songwriting chords accompaniment lyrics progression transpose MIDI">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L17 3l4 4L8 20l-5 1ZM14 6l4 4M4 16l4 4"/></svg></span>
+      <h2>Song Starter</h2>
+      <p>Set your words to a chord progression. Hear a backing track and download a chord sheet.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#sound-keyboard" data-category="Music" data-words="drum machine beat maker rhythm kick snare sample pads keyboard">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11v2m4-6v10m4-14v18m4-13v8m4-11v14m4-9v4"/></svg></span>
+      <h2>Sound Keyboard</h2>
+      <p>Tap a beat on eight drum pads. Swap in your own WAV sounds and save a loop.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#bill-minder" data-category="Planning" data-words="household bills budget spending calendar schedule subscription monthly rent dates">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v15H3ZM7 3v5m10-5v5M3 11h18M7 16h2m5 0h2"/></svg></span>
+      <h2>Bill Minder</h2>
+      <p>Build a dated checklist of one-time, weekly and monthly bills with a total for the period.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#family-calendar-brief" data-category="Planning" data-words="family week dates schedule agenda calendar ics school plans events">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M2 20a6 6 0 0 1 12 0M15 5q6 3 0 6M17 14q4 1 5 6"/></svg></span>
+      <h2>Family Calendar Brief</h2>
+      <p>Turn a local calendar file into a seven-day message with times and places.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#meeting-finder" data-category="Planning" data-words="meeting schedule time zones overlap international calendar ics call">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg></span>
+      <h2>Meeting Time Finder</h2>
+      <p>Find overlapping hours in two time zones and save a calendar event for your chosen time.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#stream-on-a-schedule" data-category="Planning" data-words="livestream live video broadcast show production run of show reminder ics event">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v15H3ZM7 3v5m10-5v5M3 11h18M7 16h2m5 0h2"/></svg></span>
+      <h2>Stream on a Schedule</h2>
+      <p>Prepare a run sheet, a calendar reminder and a JSON plan. You start the broadcast yourself.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#workday-planner" data-category="Planning" data-words="weekdays vacation turnaround due date workweek timeline">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 7v6l4 2"/></svg></span>
+      <h2>Workday Planner</h2>
+      <p>Count working days forward or backward, skipping your days off and listed holidays.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#hold-still" data-category="Science" data-words="motion steady sensor balance challenge game">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h5l2 5-3 3q1 3 5 5l3-3 5 2v5Q6 23 4 3Z"/></svg></span>
+      <h2>Hold Still</h2>
+      <p>Keep your phone or pointer steady for four seconds and see your game score.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#mars-clock" data-category="Science" data-words="Mars sol date mean solar time Gale Jezero Curiosity Perseverance">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg></span>
+      <h2>Mars Clock</h2>
+      <p>Compare Earth time with Mars time at two rover landing sites and a longitude you choose.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#message-delay" data-category="Science" data-words="space speed of light distance communication radio latency voice recording">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13h-9l-6 4v-4H3V4ZM7 9h10M7 13h6"/></svg></span>
+      <h2>Message Delay</h2>
+      <p>Time a simulated message to the Moon or Mars. Watch it arrive here after a light-speed delay.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#moon-clock" data-category="Science" data-words="lunar moonrise moonset illumination phase astronomy sky">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></span>
+      <h2>Moon Clock</h2>
+      <p>See the Moon’s phase, estimated rise and set times, and solar hour at Tranquility Base.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#shake-together" data-category="Science" data-words="phone sensor motion group game party">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0M2 20a6 6 0 0 1 12 0M15 5q6 3 0 6M17 14q4 1 5 6"/></svg></span>
+      <h2>Shake Together</h2>
+      <p>Take turns filling a bar with six taps or gentle tilts. Save a local score sheet.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#walk-on-the-moon" data-category="Science" data-words="steps kilometers kilometres miles walking lunar route distance planet exercise">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></span>
+      <h2>Walk on the Moon</h2>
+      <p>See how much of Earth, the Moon and Mars you would cover with the same walk.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#your-voice-on-mars" data-category="Science" data-words="planet space voice audio air microphone sound science recording">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 1 1 6 0v6a3 3 0 1 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></span>
+      <h2>Your Voice on Mars</h2>
+      <p>Record a short sentence, hear a Mars sound simulation and save the result as WAV.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#day-off-switch" data-category="Writing" data-words="out of office vacation autoresponder away work break leave boundaries">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M12 7v6l4 2"/></svg></span>
+      <h2>Day Off Switch</h2>
+      <p>Prepare email and chat away messages, a calendar block to copy and a sign-off checklist.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#escape-plan" data-category="Writing" data-words="delegate handoff repeat weekly process assistant instructions AI prompt manual">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H3v17h17V10M7 11l4 4 10-11"/></svg></span>
+      <h2>Escape Plan</h2>
+      <p>Turn one repeated chore into a reusable checklist or a brief for an assistant.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#let-it-go" data-category="Writing" data-words="mental load brain dump sort tasks to do defer delegate priorities declutter">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-8 8 7-1 12 7c5-8 20 1 0 14Z"/></svg></span>
+      <h2>Let It Go</h2>
+      <p>Sort a private list into next steps, later tasks and requests for help. Leave dropped items out.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#post-everywhere" data-category="Writing" data-words="social media announcement platform email newsletter caption crosspost publishing draft">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13h-9l-6 4v-4H3V4ZM7 9h10M7 13h6"/></svg></span>
+      <h2>Post Everywhere</h2>
+      <p>Adapt one announcement for a short post, a longer caption and an email. Copy them yourself.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#review-replies" data-category="Writing" data-words="customer public review response small business shop complaint">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5 5 1.2 7L12 18l-6.2 3.4 1.2-7-5-5 7-.8Z"/></svg></span>
+      <h2>Review Replies</h2>
+      <p>Draft a public thank-you or service follow-up using one detail you choose to share.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#script-desk" data-category="Writing" data-words="screenwriting script screenplay plain text scenes draft fountain script editor">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6M9 16h4"/></svg></span>
+      <h2>Script Desk</h2>
+      <p>Edit a Fountain screenplay, jump to scenes, count words and save a local .fountain file.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#show-notes" data-category="Writing" data-words="podcast chapters markers transcript timestamps episode description publishing">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6a3 3 0 1 1 6 0v6a3 3 0 1 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></span>
+      <h2>Show Notes</h2>
+      <p>Format episode notes and check that your chapter times fit the recording.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#speak-a-letter" data-category="Writing" data-words="letter correspondence personal note large print accessible dictation">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L17 3l4 4L8 20l-5 1ZM14 6l4 4M4 16l4 4"/></svg></span>
+      <h2>Speak a Letter</h2>
+      <p>Type or use your keyboard’s dictation. Edit a letter and print it in regular or large type.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#story-starter" data-category="Writing" data-words="ancestor family biography memory genealogy oral history timeline sources">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1ZM12 6v14"/></svg></span>
+      <h2>Story Starter</h2>
+      <p>Put life events in order, keep sources beside them and prepare family interview questions.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#voicemail-list" data-category="Writing" data-words="voicemail follow up phone queue calls secretary receptionist messages">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h5l2 5-3 3q1 3 5 5l3-3 5 2v5Q6 23 4 3Z"/></svg></span>
+      <h2>Voicemail List</h2>
+      <p>Turn typed message slips into a callback queue using the priorities you assign.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <a class="card" href="workshop.html#write-like-me" data-category="Writing" data-words="author writing voice profile tone writing sample assistant style readability">
+      <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L17 3l4 4L8 20l-5 1ZM14 6l4 4M4 16l4 4"/></svg></span>
+      <h2>Write Like Me</h2>
+      <p>Measure sentence and paragraph length in your writing and make an editable style guide.</p>
+      <span class="open">Open tool <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-5 6 5-6 5"/></svg></span>
+    </a>
+    <!-- catalog end -->
   </section>
   <div class="empty" hidden>
     <h2>No matching tools</h2>
@@ -102,13 +525,14 @@
   </div>
   <details id="privacy">
     <summary>Where does my work go?</summary>
-    <p>Your files stay on this device. The tools work without a sign-in or an AI service. Save your results before leaving a tool. Reloading clears everyday tasks.</p>
+    <p>Your files stay on this device. Starred tool names are kept in this browser when local storage is available. Remove each star to clear your list. The tools work without a sign-in or an AI service. Save your results before leaving a tool. Reloading clears unsaved tasks. Where available, use Save project to keep your inputs in an unencrypted file, and open it again in the same tool. Original media stays separate.</p>
     <p>Creator tools depend on browser support. Color choices and saved show notes can stay in this browser. Clear site data on shared devices. Opening an X link can send the draft you choose to share to X.</p>
   </details>
 </main>
 <footer>
   <span>© 2026 Pip Projects Inc.</span>
   <a href="#privacy">Privacy</a>
+  <a href="tools.json" download="darby-tools.json">Tool index (JSON)</a>
   <a href="https://github.com/darbybailey/darbytools" rel="noreferrer">Source on GitHub</a>
 </footer>
 </body>
