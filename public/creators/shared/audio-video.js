@@ -1,4 +1,4 @@
-/* Audio-to-video in the user's browser. Source bytes never leave this page. */
+/* Local audio-to-video. Optional input from a same-origin Darby Tools editor. */
 (function (g) {
   'use strict';
   const C = g.DarbyAVCore;
@@ -77,11 +77,82 @@
     }
     function event(target, okay, fail, milliseconds) { return new Promise((resolve, reject) => { let timer; const clean = () => { clearTimeout(timer); target.removeEventListener(okay, yes); if (fail) target.removeEventListener(fail, no); }; const yes = () => { clean(); resolve(); }, no = () => { clean(); reject(Error('The selected file could not be opened by this browser.')); }; target.addEventListener(okay, yes, { once: true }); if (fail) target.addEventListener(fail, no, { once: true }); timer = setTimeout(() => { clean(); reject(Error('The browser took too long to open or seek this audio.')); }, milliseconds || 12000); }); }
     async function seek(at) { if (Math.abs(audio.currentTime - at) < .001) return; const waiting = event(audio, 'seeked', 'error'); audio.currentTime = at; await waiting; }
+    let dismissOffer = null;
+    function receiveEdit() {
+      const owner = g.opener;
+      if (!owner || !g.isSecureContext || !/^https?:$/.test(location.protocol) ||
+          !g.MessageChannel || g.top !== g || location.hash !== '#audio-to-video') return;
+      // Only the opener on the workshop route can receive this port. A direct
+      // visit never installs a window message listener or asks for any audio.
+      try {
+        if (owner.location.origin !== location.origin ||
+            owner.location.pathname !== new URL('../workshop.html', location.href).pathname) return;
+      } catch { return; }
+      const {port1: port, port2} = new MessageChannel();
+      const prompt = E('div', {hidden: true});
+      const info = E('p', {role: 'status'});
+      const fallback = 'Use Save WAV in the editor, then choose the file here.';
+      let size = 0, expires = 0, accepted = false;
+      let timer = setTimeout(() => close(''), 15000);
+      function close(text, received = false) {
+        if (dismissOffer !== close) return;
+        clearTimeout(timer);
+        if (!received) port.postMessage('decline');
+        port.close();
+        dismissOffer = null;
+        prompt.remove();
+        if (text) say(text);
+      }
+      dismissOffer = close;
+      const accept = k.btn('Use edited WAV', click => {
+        if (!click.isTrusted || accepted || !size || dismissOffer !== close) return;
+        if (Date.now() >= expires || revision || disposed || busy) return close(fallback);
+        accepted = true;
+        accept.disabled = true;
+        info.textContent = 'Opening the edit on this device…';
+        port.postMessage('accept');
+      });
+      const skip = k.btn('Skip transfer', () => close('Choose a file here whenever you are ready.'), true);
+      prompt.append(info, actions(accept, skip));
+      audioPick.closest('.av-drop').before(prompt);
+      port.onmessageerror = () => close(fallback);
+      port.onmessage = event => {
+        if (dismissOffer !== close) return;
+        const data = event.data;
+        if (data === 'cancel' || revision || disposed || busy) return close('Transfer cancelled. ' + fallback);
+        if (!size) {
+          const now = Date.now();
+          if (!Number.isSafeInteger(data?.size) || data.size < 45 || data.size > C.LIMITS.audioBytes ||
+              !Number.isSafeInteger(data.expires) || data.expires <= now || data.expires > now + 120000) {
+            return close(fallback);
+          }
+          size = data.size;
+          expires = data.expires;
+          clearTimeout(timer);
+          timer = setTimeout(() => close('Transfer expired. ' + fallback), expires - now);
+          info.textContent = 'Use the edited WAV from your other tab? ' +
+            (size / 1048576).toFixed(2) + ' MiB. The offer expires in two minutes.';
+          prompt.hidden = false;
+          return;
+        }
+        if (!accepted || Date.now() >= expires || !(data instanceof Blob) ||
+            data.type !== 'audio/wav' || data.size !== size) return close(fallback);
+        close('', true);
+        loadAudio(new File([data], 'edited-recording.wav', {type: 'audio/wav'}))
+          .catch(() => { if (!disposed) say('Could not open the edit. ' + fallback, true); });
+      };
+      try {
+        owner.postMessage('darby-wav/1', location.origin, [port2]);
+        g.opener = null;
+      } catch { close(fallback); }
+    }
+
     async function loadAudio(selected, kind) {
       C.fileCheck(selected, 'audio');
       if (selected.type && !selected.type.startsWith('audio/') && !['application/ogg', 'application/octet-stream', 'video/mp4'].includes(selected.type)) {
         throw Error('Choose an audio file such as MP3, WAV or M4A.');
       }
+      dismissOffer?.('');
       const wasTest = created === 'test-tone';
       cancel(); say(''); details.textContent = 'Opening audio…'; audio.hidden = true;
       revision++; const mine = revision; releaseOutput(); if (audioUrl) URL.revokeObjectURL(audioUrl); audioUrl = URL.createObjectURL(selected); file = null; duration = 0; created = kind || 'user-file'; consent.checked = false;
@@ -223,7 +294,8 @@
       actions(preview, render, k.btn('Cancel playback or export', cancel, true)), progress, status, result
     ]);
     document.addEventListener('visibilitychange', () => { if (document.hidden && busy) cancel('The page was hidden. Playback or export was cancelled; keep this page visible and try again.'); });
-    g.addEventListener('pagehide', () => { disposed = true; revision++; operation++; imageRevision++; stopPlayback(); if (capture) capture.cancel(); [audioUrl, imageUrl, outputUrl].filter(Boolean).forEach(u => URL.revokeObjectURL(u)); audio.removeAttribute('src'); audio.load(); if (destination) destination.stream.getTracks().forEach(t => t.stop()); if (ac) ac.close().catch(() => {}); }, { once: true });
+    receiveEdit();
+    g.addEventListener('pagehide', () => { dismissOffer?.(''); disposed = true; revision++; operation++; imageRevision++; stopPlayback(); if (capture) capture.cancel(); [audioUrl, imageUrl, outputUrl].filter(Boolean).forEach(u => URL.revokeObjectURL(u)); audio.removeAttribute('src'); audio.load(); if (destination) destination.stream.getTracks().forEach(t => t.stop()); if (ac) ac.close().catch(() => {}); }, { once: true });
     draw();
   }
   g.DarbyAudioVideo = { mount };
