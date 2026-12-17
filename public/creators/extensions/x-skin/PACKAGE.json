@@ -1,0 +1,17 @@
+{
+  "file": "DarbyTools_X_Skin.zip",
+  "bytes": 6894,
+  "sha256": "0ca2ebaaabe1eecf3715bac434ed2f0e2f08a02038d3678f88f7746432a48e0e",
+  "files": [
+    "manifest.json",
+    "settings.js",
+    "content.js",
+    "skin.css",
+    "popup.html",
+    "popup.css",
+    "popup.js",
+    "README.md"
+  ],
+  "installed": false,
+  "store_published": false
+}

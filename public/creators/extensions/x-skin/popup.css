@@ -1,0 +1,19 @@
+:root{color-scheme:light;font:15px/1.45 system-ui,sans-serif;color:#493039;background:#f1e5e7}
+*{box-sizing:border-box}
+body{margin:0;padding:22px;width:340px}
+header p{margin:.2rem 0 1rem;color:#74535d}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:#884463}
+h1{font-family:Georgia,serif;font-weight:400;font-size:29px;margin:.5rem 0}
+label{display:block;margin:.9rem 0 .35rem}
+.check{display:flex;align-items:center;gap:.5rem}
+input[type=checkbox]{width:17px;height:17px;accent-color:#884463}
+input[type=range]{width:100%;accent-color:#884463}
+select,button{font:inherit;border:1px solid #b890a1;border-radius:6px;background:#fcf5f4;color:#493039;padding:.55rem}
+select{width:100%}
+button{cursor:pointer}
+button[type=submit]{background:#884463;border-color:#884463;color:#fff8fb}
+.buttons{display:flex;gap:.65rem;margin-top:1rem}
+:focus-visible{outline:3px solid #884463;outline-offset:3px}
+output{float:right;color:#884463}
+#status{min-height:2.8em;font-size:13px;color:#5b4750}
+footer{padding-top:.8rem;border-top:1px solid #d8bbc3;font-size:12px;color:#74535d}

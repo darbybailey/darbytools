@@ -1,0 +1,44 @@
+/* Cosmetic rules only. Every rule is scoped to explicit user enablement. */
+html[data-darby-x-enabled="true"],
+html[data-darby-x-enabled="true"] body,
+html[data-darby-x-enabled="true"] #react-root {
+  background-color: var(--darby-x-background) !important;
+  color: var(--darby-x-text) !important;
+}
+html[data-darby-x-enabled="true"] [data-testid="primaryColumn"],
+html[data-darby-x-enabled="true"] [data-testid="sidebarColumn"] {
+  background-color: var(--darby-x-background) !important;
+  border-color: var(--darby-x-border) !important;
+}
+html[data-darby-x-enabled="true"] article[data-testid="tweet"],
+html[data-darby-x-enabled="true"] [data-testid="cellInnerDiv"] {
+  background-color: var(--darby-x-surface) !important;
+  border-color: var(--darby-x-border) !important;
+}
+html[data-darby-x-enabled="true"] [data-testid="tweetText"] {
+  color: var(--darby-x-text) !important;
+  font-size: var(--darby-x-font) !important;
+  line-height: var(--darby-x-line) !important;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif !important;
+}
+html[data-darby-x-enabled="true"] [data-testid="tweetText"] > span,
+html[data-darby-x-enabled="true"] [data-testid="User-Name"] span {
+  color: var(--darby-x-text) !important;
+}
+html[data-darby-x-enabled="true"] [data-testid="User-Name"] a[href] {
+  color: var(--darby-x-muted) !important;
+}
+html[data-darby-x-enabled="true"][data-darby-x-quiet-rail="true"] [data-testid="sidebarColumn"] {
+  display: none !important;
+}
+html[data-darby-x-enabled="true"][data-darby-x-quiet-views="true"] article[data-testid="tweet"] a[href$="/analytics"] {
+  display: none !important;
+}
+html[data-darby-x-enabled="true"][data-darby-x-reduced-motion="true"] *,
+html[data-darby-x-enabled="true"][data-darby-x-reduced-motion="true"] *::before,
+html[data-darby-x-enabled="true"][data-darby-x-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>X Skin — DarbyTools</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><p class="eyebrow">DARBYTOOLS</p><h1>X, at your pace.</h1><p>Colors and breathing room for x.com.</p></header>
+  <form id="settings">
+    <label class="check"><input type="checkbox" id="enabled"> Enable X Skin</label>
+    <label for="theme">Palette</label>
+    <select id="theme"><option value="rose">Rose</option><option value="lilac">Lilac</option><option value="night">Evening</option><option value="garden">Garden</option><option value="paper">Paper</option></select>
+    <label for="fontScale">Post text size <output id="fontValue" for="fontScale"></output></label>
+    <input id="fontScale" type="range" min="1" max="1.4" step="0.05">
+    <label for="lineHeight">Line spacing <output id="lineValue" for="lineHeight"></output></label>
+    <input id="lineHeight" type="range" min="1.4" max="2" step="0.1">
+    <label class="check"><input type="checkbox" id="hideRightRail"> Hide the right sidebar</label>
+    <label class="check"><input type="checkbox" id="hideViews"> Hide post view-count links</label>
+    <label class="check"><input type="checkbox" id="reduceMotion"> Reduce animations</label>
+    <div class="buttons"><button type="submit">Save changes</button><button type="button" id="reset">Reset</button></div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+  <footer>Saved in this browser only. No posts, messages, account details or browsing history are collected.</footer>
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

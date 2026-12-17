@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "DarbyTools X Skin",
+  "short_name": "X Skin",
+  "version": "0.1.0",
+  "description": "Your choice of calmer colors, readable text and a quieter sidebar on x.com. Settings stay in this browser.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "X Skin settings",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*"],
+      "css": ["skin.css"],
+      "js": ["settings.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": false,
+      "world": "ISOLATED"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"
+  }
+}
