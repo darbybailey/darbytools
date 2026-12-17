@@ -105,8 +105,12 @@ DarbyKit.tool({
             const card = { area: area, link: link, size: size, edited: false, made: '' };
             const fresh = function () {
                 const n = area.value.length;
-                link.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(area.value);
-                kit.say(size, n + ' characters. Check the current limit for your account in X.');
+                const blank = !area.value.trim();
+                if (blank) link.removeAttribute?.('href');
+                else link.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(area.value);
+                link.setAttribute('aria-disabled', String(blank));
+                for (const action of acts.slice(1)) action.disabled = blank;
+                kit.say(size, blank ? 'Type a draft or add a show topic to enable sharing.' : n + ' characters. Check the current limit for your account in X.');
                 if (area.offsetParent) { area.style.height = 'auto'; area.style.height = (area.scrollHeight + 4) + 'px'; }      // show all of it
             };
             card.fresh = fresh;
@@ -137,7 +141,15 @@ DarbyKit.tool({
             onceLine();
             const has = !!v.about.trim();
             postsHint.hidden = has; postsBody.hidden = !has;
-            if (!has) return;
+            if (!has) {
+                // The live and closing cards can appear beside the clock without a topic.
+                titleOut.textContent = '';
+                for (const card of Object.values(cards)) {
+                    if (!card.edited) card.area.value = card.made = '';
+                    card.fresh();
+                }
+                return;
+            }
             const w = words(v);
             titleOut.textContent = w.title;
             CARDS.forEach(function (c) {
@@ -318,7 +330,12 @@ DarbyKit.tool({
             prompter, liveBox, afterBox, xHint,
         ], { id: 'clock' });
 
-        bar.addEventListener('click', function () { clockPanel.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        bar.addEventListener('click', function () {
+            const heading = clockPanel.querySelector('h2') || clockPanel;
+            heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+            clockPanel.scrollIntoView({ block: 'start' });
+        });
         refresh();
         tick();
         ticker = setInterval(tick, 500);
