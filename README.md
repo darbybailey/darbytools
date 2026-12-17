@@ -12,6 +12,12 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory public
 
 Open [DarbyTools on your computer](http://127.0.0.1:8765/). Stop the server with Ctrl+C. Use a modern browser. Device capture needs localhost or HTTPS. To host a copy, serve just the `public/` directory on a dedicated origin with directory indexes enabled for index.html and file listings disabled.
 
+## Find a tool
+
+The catalog uses the Darby Tools wordmark and dark palette, with a searchable card for each task. Search by name or try “meal plan”, “remove pauses” or “CSV”. Enter opens a single match or moves focus to the first of several results. Escape clears the search. All cards are links even with JavaScript off. The tools themselves need JavaScript.
+
+For Audio to Video, drag an audio file onto the first area or use **Choose audio**. Add optional artwork from the same device, choose a shape, preview the clip and save the rendered video. The creator tools offer alternate color palettes including high contrast.
+
 ## Everyday tools
 
 | Tool | What to try | Limits |
@@ -58,6 +64,7 @@ The following integration tests also need Python Playwright and a compatible Chr
 python3 tests/everyday.py public/everyday
 python3 tests/everyday.py public/everyday --width 390
 python3 tests/compare.py
+python3 tests/creator_controls.py
 python3 tests/routes.py
 python3 tests/routes.py --media
 ```
