@@ -1,8 +1,50 @@
-/* Functional additions only. The visual system is the supplied suite.css. */
-[hidden]{display:none!important}
-.foot{gap:1rem;flex-wrap:wrap}
-.foot nav{font-size:.9rem}
-#toolStatus{color:var(--pollen)}
-#toolStatus[data-state="connection_required"]{color:var(--lilac)}
-#tool canvas,#tool video,#tool svg{max-width:100%}
-#tool audio{max-width:100%;width:100%}
+/* Layout shared by the creator tools and their index. */
+[hidden] { display: none !important }
+#tool :is(canvas, video, svg, input, select, audio, progress) { max-width: 100% }
+#tool audio, #tool progress { width: 100% }
+#tool progress { accent-color: var(--pollen) }
+#tool input[type="checkbox"] { accent-color: var(--pollen); width: 1.15rem; height: 1.15rem; vertical-align: -.2rem }
+#tool input[type="color"] { width: 5rem; height: 2.8rem; padding: .35rem; background: var(--deck-2); border: 1px solid var(--edge); border-radius: 10px }
+#tool summary { cursor: pointer; color: var(--pollen); padding: .5rem 0 }
+#tool details p, #tool .hint, #tool .status { color: var(--haze) }
+#tool details .btn { margin-top: .75rem }
+#tool .bad { color: var(--flare) }
+#tool .panel, .creator-grid .tool > a { border-color: var(--rail) }
+:root[data-look="night"] :is(#tool .panel, .creator-grid .tool > a) { border-color: rgba(224,179,58,.18) }
+#find { max-width: 25rem; margin-top: 1.25rem }
+#findSays { margin-top: .5rem; color: var(--haze) }
+.creator-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px }
+.creator-grid .tool { display: flex }
+.creator-grid .tool::before { content: none }
+.creator-grid .tool > a {
+    display: flex; flex-direction: column; gap: 6px; padding: 26px 24px; flex: 1;
+    text-decoration: none; background: var(--deck); border: 1px solid; border-radius: 18px; color: var(--paper);
+}
+.creator-grid .tool > a:is(:hover, :focus-visible) { border-color: var(--pollen) !important }
+.creator-grid h2 { font-size: 1.25rem }
+.creator-grid p { color: var(--haze); font-size: .97rem; margin-bottom: 12px }
+.tool-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 12px; background: var(--deck-2); color: var(--pollen); border-radius: 12px }
+[data-look="night"] .tool-icon { background: rgba(228,111,168,.14); color: #e46fa8 }
+.tool-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round }
+.tool-icon svg[viewBox="0 0 24 24"] { stroke-width: 2 }
+.link-label { margin-top: auto; color: var(--pollen); font-weight: 600; font-size: .9rem }
+.av-drop { position: relative; color: var(--paper); padding: 1.25rem 1rem; gap: .5rem; cursor: pointer; border-color: var(--edge) }
+.av-drop:focus-within, .av-drop:hover, .av-drop.over { border-color: var(--pollen); outline: 2px solid var(--pollen); outline-offset: 2px }
+.av-drop:has(input:disabled) { opacity: .6; cursor: wait }
+.av-drop .btn { min-height: 2.5rem; pointer-events: none }
+.av-drop strong { font-size: 1.1rem }
+.av-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem }
+.av-fields label { display: grid; gap: .4rem; min-width: 0; align-content: start }
+.av-fields label > span { font-size: .95rem; font-weight: 600 }
+.av-message { overflow-wrap: anywhere; color: var(--haze) }
+.av-message:empty { display: none }
+.av-check { display: flex; align-items: baseline; gap: .4rem }
+.av-check input { flex-shrink: 0 }
+.av-result > * { margin-top: 1rem }
+[data-tool="audio-to-video"] canvas { border-radius: 10px }
+[data-tool="audio-to-video"] .panel > p { max-width: none }
+@media(max-width: 38rem) {
+  .creator-grid, .av-fields { grid-template-columns: minmax(0,1fr) }
+  .top nav { gap: .75rem }
+  .top nav a { font-size: .92rem }
+}

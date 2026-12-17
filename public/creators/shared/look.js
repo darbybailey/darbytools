@@ -1,22 +1,4 @@
-/*
- * Darby Tools look.js
- * ------------------------------------------------------------
- * THE COLOURS A PERSON CHOSE.
- *
- * One table of looks, one function that puts a look on the page, and the row of buttons
- * that lets a person choose. Every page loads this file in its <head>, straight after
- * keep.js, so the page is drawn in the chosen colours from its first moment.
- *
- * Rules:
- *   - A look gives every colour role its own value. The roles are described at the top of suite.css.
- *     The first look, Night, is what suite.css holds, and `npm test` checks that the two agree.
- *   - Every look must be readable: `npm test` measures the contrast of each one (test/look.test.mjs).
- *   - The choice is kept through keep.js, on the person's own device, and the buttons say so.
- *     Choosing Night keeps nothing, because Night is what the site opens in.
- *   - No network calls.
- *
- * The names of the looks and the words beside the buttons are Darby's to set: change them here only.
- */
+/* Creator palettes. Night matches the default in suite.css. */
 (function (global) {
     'use strict';
     const doc = global.document, Keep = global.DarbyKeep;
@@ -24,21 +6,21 @@
 
     const WORDS = {
         title: 'Colors',
-        ask: 'Pick the colors you like. Your pick is kept on this device, for every page.',
-        group: 'Colors for this site',
-        kept: function (name) { return name + '. Kept on this device, for every page.'; },
+        ask: 'Pick the colors you like. Your pick is kept on this device, for the creator tools.',
+        group: 'Colors for creator tools',
+        kept: function (name) { return name + '. Kept on this device, for the creator tools.'; },
         untilClose: function (name) { return name + ', until you close this window. This browser will not hold it longer.'; },
-        first: function (name) { return name + '. This is what the site opens in, so nothing needs keeping.'; },
+        first: function (name) { return name + '. This is the default for creator tools, so nothing needs keeping.'; },
     };
 
     const DARK = 'rgba(0, 0, 0, 0.8)';
     const LOOKS = [
         { id: 'night', name: 'Night', scheme: 'dark', colors: {
-            'night': '#0b0e1c', 'deck': '#141a31', 'deck-2': '#1b2240', 'rail': '#2b3358', 'edge': '#6672ad',
-            'paper': '#f3efe6', 'haze': '#a3a8c0', 'faint': '#7d83a3',
-            'pollen': '#e7c94f', 'pollen-2': '#f1d768', 'on-pollen': '#17130a',
-            'lilac': '#a99be0', 'flare': '#ff8f7a', 'focus': '#e7c94f',
-            'sheet': '#f3efe6', 'sheet-ink': '#17130a', 'sheet-edge': 'transparent', 'shadow': DARK } },
+            'night': '#0b0e1c', 'deck': '#161b36', 'deck-2': '#11162d', 'rail': '#403b37', 'edge': '#767d98',
+            'paper': '#f7f3ea', 'haze': '#c6c4c3', 'faint': '#adaebc',
+            'pollen': '#e0b33a', 'pollen-2': '#f5cc62', 'on-pollen': '#17130a',
+            'lilac': '#e0b33a', 'flare': '#ff8f7a', 'focus': '#e0b33a',
+            'sheet': '#f7f3ea', 'sheet-ink': '#17130a', 'sheet-edge': 'transparent', 'shadow': DARK } },
         { id: 'morning', name: 'Morning', scheme: 'light', colors: {
             'night': '#f3efe6', 'deck': '#fbf8f1', 'deck-2': '#ffffff', 'rail': '#d9d2c2', 'edge': '#8c8672',
             'paper': '#171b33', 'haze': '#555a70', 'faint': '#7a7f93',

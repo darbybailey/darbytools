@@ -52,10 +52,10 @@
   function cleanup(){if(disposed)return;disposed=true;revision++;recordRevision++;clipRevision++;starting=false;clearInterval(recordTimer);clearTimeout(autoStop);cancelAnimationFrame(animation);capture?.cancel();stopTone();stopCamera();stopMic();stopScreen();clipWaits.forEach(cancel=>cancel());clipWaits.clear();clip.pause();clip.removeAttribute('src');clip.load();result.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();});disconnect(clipSource);disconnect(clipGain);[clipURL,outputURL].filter(Boolean).forEach(u=>URL.revokeObjectURL(u));clipURL=outputURL=null;if(bus)stopTracks(bus.stream);if(ac)ac.close().catch(()=>{});document.removeEventListener('visibilitychange',hidden);}
   hooks.registerCleanup?.(cleanup);g.addEventListener('pagehide',cleanup,{once:true});
   async function acquire(kind,fn,apply){
-   if(disposed||pending.has(kind))return;pending.add(kind);const rev=revision,valid=()=>!disposed&&rev===revision;
+   if(disposed||document.hidden||pending.has(kind))return;pending.add(kind);const rev=revision,valid=()=>!disposed&&!document.hidden&&rev===revision;
    const release=stream=>{if(kind==='camera'&&camStream===stream)stopCamera();else if(kind==='microphone'&&micStream===stream)stopMic();else if(kind==='screen'&&screenStream===stream)stopScreen();else stopTracks(stream);};
    try{const stream=await fn();if(!valid()){stopTracks(stream);return;}try{await apply(stream,valid);if(!valid())release(stream);}catch(e){release(stream);throw e;}}
-   catch(e){if(!disposed)k.say(status,e.name==='NotAllowedError'?'Permission was not granted. You can still use the title card.':e.message,true);}
+   catch(e){if(valid())k.say(status,e.name==='NotAllowedError'?'Permission was not granted. You can still use the title card.':e.message,true);}
    finally{pending.delete(kind);}
   }
   async function micOn(){if(micStream){stopMic();return;}await acquire('microphone',()=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false}),async (stream,valid)=>{
@@ -106,9 +106,20 @@
   }
   function cancelStarting(){if(!starting)return;recordRevision++;starting=false;start.disabled=testBtn.disabled=disposed||!core;stop.disabled=true;}
   const start=k.btn('Record my program',()=>record(false)),testBtn=k.btn('Record a five-second test',()=>record(true),true),stop=k.btn('Finish recording',()=>{if(capture)capture.finish();else{cancelStarting();k.say(status,'Recording start cancelled.');}},true);stop.disabled=true;start.disabled=testBtn.disabled=true;
-  function hidden(){if(!document.hidden)return;if(capture)capture.finish();else cancelStarting();clip.pause();}
+  function releaseSources(message){
+   // A completed recording remains available. Late permission grants are discarded.
+   revision++;cancelStarting();if(capture)capture.finish();
+   stopTone();stopCamera();stopMic();stopScreen();clip.pause();scene.value='title';
+   k.say(status,message);
+  }
+  function hidden(){
+   if(!document.hidden)return;
+   if(capture||starting||camStream||micStream||screenStream||pending.size){
+    releaseSources('Studio sources released because the tab was hidden. Enable them again to resume.');
+   }else clip.pause();
+  }
   document.addEventListener('visibilitychange',hidden);
-  const stopAll=k.btn('Release camera, mic and screen',()=>{revision++;cancelStarting();if(capture)capture.finish();stopTone();stopCamera();stopMic();stopScreen();clip.pause();scene.value='title';k.say(status,'Devices released. Pending permission requests will be discarded.');},true);
+  const stopAll=k.btn('Release camera, mic and screen',()=>releaseSources('Devices released. Pending permission requests will be discarded.'),true);
   k.panel('Program studio',[note('Compose a local 720p program, mix a microphone with an owned clip, and keep a recording. Choose sources explicitly; no credentials or cloud service are involved.'),row('Program title',title),row('Subtitle or credit',subtitle),row('Picture',scene),row('Background',color),canvas,k.btn('Full-screen program',()=>{if(canvas.requestFullscreen)canvas.requestFullscreen().catch(e=>k.say(status,e.message,true));else k.say(status,'Fullscreen is unavailable in this browser.',true);},true)]);
   k.panel('Choose your sources',[k.btn('Turn camera on or off',cameraOn,true),k.btn('Turn microphone on or off',micOn,true),k.btn('Choose a screen or tab',screenOn,true),stopAll,row('Microphone gain',micVolume),row('Owned audio or video clip (up to 64 MiB)',clipInput),row('Clip gain',clipVolume),clip,meter]);
   k.panel('Record and hand off',[E('label',{},[consent,E('span',{text:' I have permission to record everyone and every source in this program.'})]),start,stop,k.btn('Cancel recording',()=>{if(capture)capture.cancel();else{cancelStarting();k.say(status,'Recording start cancelled.');}},true),E('details',{},[E('summary',{text:'Test recording without camera or microphone access'}),note('A synthetic tone and title card are generated in this tab. No physical device is used.'),testBtn]),status,result,note('For an actual X broadcast, open X Live Studio/Producer in your own account and use its supported source workflow. This desk does not turn on a broadcast, store a stream key, or claim that X received your video.'),E('a',{class:'btn quiet',href:'https://x.com/i/live-studio',target:'_blank',rel:'noopener noreferrer',text:'Open X Live Studio'}),E('a',{href:'https://help.x.com/en/using-x/how-to-use-live-producer',target:'_blank',rel:'noopener noreferrer',text:'X’s current source and encoder instructions'}),k.btn('Save show plan',()=>{const plan={schema_version:1,created_utc:new Date().toISOString(),title:title.value,subtitle:subtitle.value,picture:scene.value,show:hooks.getShow?.()||{},delivery:'manual_in_X_or_encoder',broadcast_verified:false};k.saveText('darby-live-show-plan.json',JSON.stringify(plan,null,2),'application/json');},true)]);

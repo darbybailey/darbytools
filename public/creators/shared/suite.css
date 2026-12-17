@@ -1,46 +1,28 @@
-/*
- * Darby Tools — shared look for the home page and the browser tools.
- *
- * Two typefaces, one glow, and a small set of colour ROLES. Each name below is a job, not a shade.
- *   night   the field: the page behind everything.
- *   deck    raised panels.          deck-2  what sits on a panel: a box to type in, a choice.
- *   rail    hairlines and meter tracks.      edge  stronger lines: the edge of a box, a quiet button.
- *   paper   text.     haze  quieter text.    faint  the example words inside an empty box.
- *   pollen  the main button, the needle, "ready".  pollen-2 the same under a pointer.  on-pollen words on it.
- *   lilac   links and "being built". Flat, never glowing.
- *   flare   warnings only (too loud, clipping).
- *   focus   the ring round whatever the keyboard is on.
- *   sheet   a finished page: the text to copy, a chart to print. Light in every look.  sheet-ink its words.
- *
- * The values here are the look the site opens in, called Night. A person can choose another look:
- * shared/look.js holds each look's value for every role and sets them on the page. `npm test` checks that
- * Night here and Night there agree, and that every look is readable. Never write a colour for one of these
- * jobs straight into a rule below: use the role, or the other looks will not follow.
- */
+/* Creator tools. Keep the Night theme in sync with shared/look.js. */
 
 :root {
     --night: #0b0e1c;
-    --deck: #141a31;
-    --deck-2: #1b2240;
-    --rail: #2b3358;
-    --edge: #6672ad;
-    --paper: #f3efe6;
-    --haze: #a3a8c0;
-    --faint: #7d83a3;
-    --pollen: #e7c94f;
-    --pollen-2: #f1d768;
+    --deck: #161b36;
+    --deck-2: #11162d;
+    --rail: #403b37;
+    --edge: #767d98;
+    --paper: #f7f3ea;
+    --haze: #c6c4c3;
+    --faint: #adaebc;
+    --pollen: #e0b33a;
+    --pollen-2: #f5cc62;
     --on-pollen: #17130a;
-    --lilac: #a99be0;
+    --lilac: #e0b33a;
     --flare: #ff8f7a;
-    --focus: #e7c94f;
-    --sheet: #f3efe6;
+    --focus: #e0b33a;
+    --sheet: #f7f3ea;
     --sheet-ink: #17130a;
     --sheet-edge: transparent;
     --shadow: rgba(0, 0, 0, 0.8);
-    --display: 'Bodoni Moda', Didot, 'Bodoni 72', 'Times New Roman', serif;
-    --text: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --display: var(--text);
     --measure: 34rem;
-    --gutter: clamp(1.25rem, 5vw, 3.5rem);
+    --gutter: clamp(1rem, 5vw, 1.5rem);
     color-scheme: dark;
 }
 
@@ -51,8 +33,8 @@ body {
     background: var(--night);
     color: var(--paper);
     font-family: var(--text);
-    font-size: 1.125rem;
-    line-height: 1.55;
+    font-size: 1rem;
+    line-height: 1.5;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
 }
@@ -65,38 +47,42 @@ a:hover { color: var(--paper); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 button { font: inherit; color: inherit; }
 
-.wrap { max-width: 62rem; margin: 0 auto; padding: 0 var(--gutter); }
+.wrap { max-width: 55rem; margin: 0 auto; padding: 0 var(--gutter); }
 
 /* ---------- top bar ---------- */
-.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem; padding-top: 1.5rem; }
-.wordmark { font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.01em; color: var(--paper); text-decoration: none; }
-.wordmark:hover { color: var(--pollen); }
+.top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: .5rem 1rem; width: min(calc(100% - 2 * var(--gutter)), 52rem);
+    padding: 1.25rem 0; border-bottom: 1px solid var(--rail);
+}
+.wordmark { font-weight: 700; font-size: 1.5rem; letter-spacing: -.02em; color: var(--paper); text-decoration: none; }
+.wordmark span { color: var(--pollen); }
 .top nav a { font-size: 1rem; }
 
 /* ---------- buttons ---------- */
 .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; max-width: 100%; min-width: 0;
-    min-height: 3rem; padding: 0.65rem 1.4rem;
-    border: 1px solid var(--pollen); border-radius: 999px;
+    min-height: 2.8rem; padding: 0.55rem 1rem;
+    border: 1px solid var(--pollen); border-radius: 12px;
     background: var(--pollen); color: var(--on-pollen);
-    font-weight: 650; font-size: 1.05rem; text-decoration: none; cursor: pointer;
+    font-weight: 650; font-size: 1rem; text-decoration: none; cursor: pointer;
     box-shadow: 0 0 0 0 transparent;
     transition: box-shadow 160ms ease, background 160ms ease;
 }
-.btn:hover { color: var(--on-pollen); background: var(--pollen-2); box-shadow: 0 0 1.6rem -0.2rem color-mix(in srgb, var(--pollen) 55%, transparent); }
+.btn:hover { color: var(--on-pollen); background: var(--pollen-2); }
 .btn[disabled] { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 .btn.quiet { background: transparent; color: var(--paper); border-color: var(--edge); }
 .btn.quiet:hover { border-color: var(--lilac); color: var(--paper); box-shadow: none; background: transparent; }
 
 /* ---------- tool pages ---------- */
-.tool-head { padding: clamp(2rem, 7vw, 4rem) 0 1.75rem; }
-.tool-head h1 { font-family: var(--display); font-weight: 500; font-size: min(clamp(2.6rem, 9vw, 4.4rem), 13vw); line-height: 1.02; letter-spacing: -0.01em; }
-.tool-head p { margin-top: 1rem; max-width: var(--measure); font-size: 1.25rem; color: var(--paper); }
-.tool-head .stays { margin-top: 0.6rem; font-size: 1rem; color: var(--haze); }
+.tool-head, .creator-home { padding: 2rem 0 1.75rem; }
+.tool-head h1, .creator-home h1 { font-weight: 700; font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.12; letter-spacing: -.02em; }
+.tool-head p, .creator-home > p { margin-top: .75rem; max-width: 65ch; font-size: 1.1rem; }
+.tool-head .stays { margin-top: .4rem; font-size: .97rem; color: var(--haze); }
 
-.panel { background: var(--deck); border: 1px solid var(--rail); border-radius: 18px; padding: clamp(1.25rem, 4vw, 2.25rem); }
+.panel { background: var(--deck); border: 1px solid var(--rail); border-radius: 18px; padding: clamp(1rem, 4vw, 1.5rem); }
 .panel + .panel { margin-top: 1.25rem; }
-.panel h2 { font-family: var(--display); font-weight: 500; font-size: min(1.75rem, 11vw); line-height: 1.15; }
+.panel h2 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.4; }
 .panel > p { max-width: var(--measure); }
 .panel > * + * { margin-top: 1rem; }
 [hidden] { display: none !important; }
@@ -271,7 +257,7 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 .field.tick input { width: 1.35rem; height: 1.35rem; accent-color: var(--pollen); }
 .field.small > label { font-weight: 400; font-size: 0.95rem; color: var(--haze); }
 
-input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="search"], select, textarea {
+input:not([type]), input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="search"], select, textarea {
     width: 100%; min-height: 3rem; padding: 0.65rem 0.85rem;
     font: inherit; font-size: 1.0625rem; line-height: 1.45; color: var(--paper);
     background: var(--deck-2); border: 1px solid var(--edge); border-radius: 10px;
@@ -334,7 +320,7 @@ textarea.paper {
 .keys button { flex: 0 0 auto; min-width: 3.1rem; height: 9.5rem; border-radius: 0 0 10px 10px; border: 1px solid var(--rail); background: var(--sheet); color: var(--sheet-ink); font: inherit; font-size: 0.95rem; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 0.6rem; cursor: pointer; }
 .keys button.on, .keys button:active { background: var(--pollen); color: var(--on-pollen); }
 .keys button.next { box-shadow: inset 0 -0.6rem 0 var(--lilac); }
-canvas.view { display: block; width: 100%; height: 260px; border-radius: 10px; background: #1b2240; }      /* a screen: dark in every look, as its drawing is */
+canvas.view { display: block; width: 100%; height: 260px; border-radius: 10px; background: #11162d; }      /* a screen: dark in every look, as its drawing is */
 audio { width: 100%; }
 .wav { display: grid; gap: 0.9rem; }
 .kept { font-size: 0.98rem; }
@@ -376,7 +362,7 @@ mark { background: none; color: inherit; font-weight: 700; text-decoration: unde
 .look-chip {
     max-width: 100%; min-width: 0;
     display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding: 0.35rem 1.05rem 0.35rem 0.45rem;
-    border-radius: 999px; border: 1px solid var(--edge); background: transparent; color: var(--paper);
+    border-radius: 12px; border: 1px solid var(--edge); background: transparent; color: var(--paper);
     font: inherit; font-size: 1rem; cursor: pointer;
 }
 .look-chip:hover { border-color: var(--lilac); }

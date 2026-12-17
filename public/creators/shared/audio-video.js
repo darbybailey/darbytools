@@ -7,28 +7,37 @@
     const say = (s, bad) => k.say(status, s, bad), safe = fn => async () => { try { await fn(); } catch (e) { say(e.message || String(e), true); } };
     const audioPick = E('input', { type: 'file', accept: 'audio/*', 'aria-label': 'Choose your audio' });
     const imagePick = E('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', 'aria-label': 'Choose an optional still image' });
-    const title = E('input', { maxlength: 100, value: 'My audio, in view', 'aria-label': 'Video title' }), subtitle = E('input', { maxlength: 180, placeholder: 'A subtitle or credit', 'aria-label': 'Video subtitle' });
+    const title = E('input', { type: 'text', maxlength: 100, placeholder: 'Episode or song title', 'aria-label': 'Video title' }), subtitle = E('input', { type: 'text', maxlength: 180, placeholder: 'A subtitle or credit', 'aria-label': 'Video subtitle' });
     const shape = E('select', { 'aria-label': 'Video shape' }, [E('option', { value: 'landscape', text: 'Landscape · 16:9 · 1280 × 720' }), E('option', { value: 'square', text: 'Square · 1:1 · 1080 × 1080' }), E('option', { value: 'portrait', text: 'Portrait · 9:16 · 720 × 1280' })]);
-    const color = E('input', { type: 'color', value: '#172b42', 'aria-label': 'Background color' }), wave = E('input', { type: 'checkbox', checked: true }), consent = E('input', { type: 'checkbox' });
+    const color = E('input', { type: 'color', value: '#0b0e1c', 'aria-label': 'Background color' }), wave = E('input', { type: 'checkbox', checked: true }), consent = E('input', { type: 'checkbox' });
     const start = E('input', { type: 'number', min: 0, step: .1, value: 0, 'aria-label': 'Clip start in seconds' }), end = E('input', { type: 'number', min: .1, step: .1, value: 3, 'aria-label': 'Clip end in seconds' });
     const audio = E('audio', { controls: true, preload: 'metadata', 'aria-label': 'Your source audio' }); audio.style.width = '100%';
     const canvas = E('canvas', { width: 1280, height: 720, role: 'img', 'aria-label': 'Your video composition' }); canvas.style.cssText = 'width:100%;max-height:650px;object-fit:contain;display:block';
-    const ctx = canvas.getContext('2d'), progress = E('progress', { max: 1, value: 0, 'aria-label': 'Video export progress' }), details = E('p', { text: 'Choose audio, or try the explicitly labeled test tone.' }), result = E('div');
+    const ctx = canvas.getContext('2d'), progress = E('progress', { max: 1, value: 0, 'aria-label': 'Video export progress' }), details = E('p', { class: 'av-message', 'aria-live': 'polite' }), result = E('div', { class: 'av-result' });
+    const artwork = E('p', { class: 'av-message', 'aria-live': 'polite' });
+    audio.hidden = true;
     let audioUrl = null, imageUrl = null, outputUrl = null, image = null, file = null, duration = 0, ac = null, mediaSource = null, analyser = null, destination = null, capture = null, frame = null, timeout = null, playing = false, busy = false, disposed = false, revision = 0, activeClip = null, created = null, activeControls = [], cancelReason = null;
     let operation = 0, imageRevision = 0, imageLoading = false, graphPromise = null, graphUnavailable = false;
     const bytes = new Uint8Array(512);
     function field(label, node) { return E('label', {}, [E('span', { text: label }), node]); }
     function wrap(value, x, y, width, size, maxLines) {
       ctx.font = '600 ' + size + 'px sans-serif'; const words = String(value).slice(0, 180).split(/\s+/); let line = '', n = 0;
-      for (const word of words) { const next = line ? line + ' ' + word : word; if (ctx.measureText(next).width > width && line) { ctx.fillText(line, x, y + n * size * 1.2, width); line = word; n++; if (n >= maxLines - 1) break; } else line = next; }
+      // Let fillText fit the entire remaining text on the last permitted line.
+      for (const word of words) {
+        const next = line ? line + ' ' + word : word;
+        if (n < maxLines - 1 && line && ctx.measureText(next).width > width) {
+          ctx.fillText(line, x, y + n * size * 1.2, width);
+          line = word; n++;
+        } else line = next;
+      }
       ctx.fillText(line, x, y + n * size * 1.2, width);
     }
     function draw() {
       const w = canvas.width, h = canvas.height, margin = Math.round(w * .065), size = Math.round(w * .052);
-      ctx.fillStyle = /^#[a-f0-9]{6}$/i.test(color.value) ? color.value : '#172b42'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = /^#[a-f0-9]{6}$/i.test(color.value) ? color.value : '#0b0e1c'; ctx.fillRect(0, 0, w, h);
       if (image) { const r = C.cover(image.naturalWidth, image.naturalHeight, w, h); ctx.drawImage(image, r.x, r.y, r.width, r.height); ctx.fillStyle = 'rgba(5,14,24,.56)'; ctx.fillRect(0, 0, w, h); }
       ctx.fillStyle = '#fff'; wrap(title.value, margin, h * .31, w - margin * 2, size, 2); ctx.fillStyle = '#dce5e8'; wrap(subtitle.value, margin, h * .49, w - margin * 2, Math.round(size * .48), 3);
-      if (wave.checked) { if (analyser && playing) analyser.getByteTimeDomainData(bytes); else bytes.fill(128); ctx.beginPath(); for (let i = 0; i < bytes.length; i++) { const x = margin + i / (bytes.length - 1) * (w - 2 * margin), y = h * .72 + (bytes[i] - 128) / 128 * h * .10; if (!i) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.strokeStyle = '#efc779'; ctx.lineWidth = Math.max(2, w / 320); ctx.stroke(); }
+      if (wave.checked) { if (analyser && playing) analyser.getByteTimeDomainData(bytes); else bytes.fill(128); ctx.beginPath(); for (let i = 0; i < bytes.length; i++) { const x = margin + i / (bytes.length - 1) * (w - 2 * margin), y = h * .72 + (bytes[i] - 128) / 128 * h * .10; if (!i) ctx.moveTo(x, y); else ctx.lineTo(x, y); } ctx.strokeStyle = '#e0b33a'; ctx.lineWidth = Math.max(2, w / 320); ctx.stroke(); }
       ctx.fillStyle = '#e9eef0'; ctx.font = Math.round(size * .35) + 'px sans-serif'; const at = activeClip ? Math.max(0, audio.currentTime - activeClip.start) : audio.currentTime || 0; ctx.fillText(C.clock(at) + (activeClip ? ' / ' + C.clock(activeClip.seconds) : ''), margin, h - margin);
       if (created === 'test-tone') { ctx.font = Math.round(size * .25) + 'px sans-serif'; ctx.fillText('SYNTHETIC COMPATIBILITY TEST TONE', margin, h - margin * .5); }
     }
@@ -69,16 +78,32 @@
     function event(target, okay, fail, milliseconds) { return new Promise((resolve, reject) => { let timer; const clean = () => { clearTimeout(timer); target.removeEventListener(okay, yes); if (fail) target.removeEventListener(fail, no); }; const yes = () => { clean(); resolve(); }, no = () => { clean(); reject(Error('The selected file could not be opened by this browser.')); }; target.addEventListener(okay, yes, { once: true }); if (fail) target.addEventListener(fail, no, { once: true }); timer = setTimeout(() => { clean(); reject(Error('The browser took too long to open or seek this audio.')); }, milliseconds || 12000); }); }
     async function seek(at) { if (Math.abs(audio.currentTime - at) < .001) return; const waiting = event(audio, 'seeked', 'error'); audio.currentTime = at; await waiting; }
     async function loadAudio(selected, kind) {
-      C.fileCheck(selected, 'audio'); cancel(); revision++; const mine = revision; releaseOutput(); if (audioUrl) URL.revokeObjectURL(audioUrl); audioUrl = URL.createObjectURL(selected); file = null; duration = 0; created = kind || 'user-file'; consent.checked = false;
-      const loaded = event(audio, 'loadedmetadata', 'error'); audio.src = audioUrl; audio.load(); await loaded; if (disposed || mine !== revision) return;
+      C.fileCheck(selected, 'audio');
+      if (selected.type && !selected.type.startsWith('audio/') && !['application/ogg', 'application/octet-stream', 'video/mp4'].includes(selected.type)) {
+        throw Error('Choose an audio file such as MP3, WAV or M4A.');
+      }
+      const wasTest = created === 'test-tone';
+      cancel(); say(''); details.textContent = 'Opening audio…'; audio.hidden = true;
+      revision++; const mine = revision; releaseOutput(); if (audioUrl) URL.revokeObjectURL(audioUrl); audioUrl = URL.createObjectURL(selected); file = null; duration = 0; created = kind || 'user-file'; consent.checked = false;
+      const loaded = event(audio, 'loadedmetadata', 'error'); audio.src = audioUrl; audio.load();
+      try { await loaded; }
+      catch (error) {
+        if (disposed || mine !== revision) return;
+        details.textContent = '';
+        throw error;
+      }
+      if (disposed || mine !== revision) return;
+      details.textContent = '';
       if (!Number.isFinite(audio.duration) || audio.duration <= 0) throw Error('This audio has no usable duration. Choose a WAV, MP3 or supported M4A file.');
-      file = selected; duration = audio.duration; start.value = 0; end.value = Math.min(duration, C.LIMITS.seconds).toFixed(3); start.max = duration; end.max = duration; activeClip = null; progress.value = 0;
+      audio.hidden = false; file = selected; duration = audio.duration; start.value = 0; end.value = Math.min(duration, C.LIMITS.seconds).toFixed(3); start.max = duration; end.max = duration; activeClip = null; progress.value = 0;
       if (kind === 'test-tone') { title.value = 'My browser export test'; subtitle.value = 'Three-second synthesized tone'; consent.checked = !image && !imageLoading; }
+      else if (wasTest) {
+        if (title.value === 'My browser export test') title.value = '';
+        if (subtitle.value === 'Three-second synthesized tone') subtitle.value = '';
+      }
       details.textContent = selected.name + ' · ' + (selected.size / 1048576).toFixed(2) + ' MiB · ' + C.clock(duration) + (kind === 'test-tone' ? ' · synthesized test input' : ' · local file'); draw(); say('Audio ready. Review the image, title and clip length, then render.');
     }
-    audioPick.onchange = safe(async () => { if (audioPick.files[0]) await loadAudio(audioPick.files[0]); });
-    imagePick.onchange = safe(async () => {
-      const selected = imagePick.files[0]; if (!selected) return;
+    async function loadImage(selected) {
       const mine = ++imageRevision; imageLoading = true; consent.checked = false; let temp = null;
       try {
         C.fileCheck(selected, 'image'); const signature = C.imageSignature(await selected.slice(0, 16).arrayBuffer());
@@ -88,10 +113,55 @@
         const loaded = event(candidate, 'load', 'error'); candidate.src = temp; await loaded;
         if (candidate.naturalWidth * candidate.naturalHeight > C.LIMITS.imagePixels) throw Error('Use a still image with no more than 16 million pixels.');
         if (disposed || mine !== imageRevision) { URL.revokeObjectURL(temp); temp = null; return; }
-        if (imageUrl) URL.revokeObjectURL(imageUrl); imageUrl = temp; temp = null; image = candidate; draw(); say('Your local still image is ready.');
+        if (imageUrl) URL.revokeObjectURL(imageUrl); imageUrl = temp; temp = null; image = candidate; artwork.textContent = selected.name; draw(); say('Your local still image is ready.');
       } catch (e) { if (temp) URL.revokeObjectURL(temp); if (!disposed && mine === imageRevision) throw e; }
       finally { if (mine === imageRevision) imageLoading = false; }
-    });
+    }
+
+    // A native file input keeps the same keyboard and touch path as the drop target.
+    function dropZone(input, kind, help, load) {
+      const warning = E('span', { class: 'av-message bad', role: 'alert' });
+      const zone = E('label', { class: 'drop av-drop' }, [
+        E('strong', { text: 'Drop ' + kind + ' here' }),
+        E('span', { class: 'hint', text: help }),
+        E('span', { class: 'btn', text: 'Choose ' + kind }),
+        input, warning
+      ]);
+      let request = 0;
+      async function pick(files) {
+        if (busy || disposed || !files || !files.length) return;
+        if (files.length !== 1) {
+          warning.textContent = 'Choose one file at a time.';
+          return;
+        }
+        const current = ++request;
+        const selected = files[0];
+        input.value = '';
+        warning.textContent = '';
+        try { await load(selected); }
+        catch (error) {
+          if (current === request && !disposed) warning.textContent = error.message;
+        }
+      }
+      input.onchange = () => pick(input.files);
+      zone.addEventListener('dragover', event => {
+        event.preventDefault();
+        if (!busy) zone.classList.add('over');
+      });
+      zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+      zone.addEventListener('drop', event => {
+        event.preventDefault();
+        zone.classList.remove('over');
+        pick(event.dataTransfer.files);
+      });
+      return zone;
+    }
+    // Avoid navigating away from a work in progress when a drop misses its target.
+    for (const type of ['dragover', 'drop']) {
+      document.addEventListener(type, event => {
+        if (event.dataTransfer && Array.from(event.dataTransfer.types).includes('Files')) event.preventDefault();
+      });
+    }
     audio.addEventListener('ended', () => { if (!playing) return; stopPlayback(); if (capture) capture.finish(); else { setBusy(false); draw(); say('Audio preview finished.'); } });
     audio.addEventListener('error', () => { stopPlayback(); if (capture) capture.fail('Audio playback failed; no video was retained.'); else setBusy(false); });
     async function begin(record) {
@@ -127,11 +197,31 @@
       finally { if (mine === operation && (record || !playing)) setBusy(false); }
     }
     shape.onchange = () => { const d = C.dimensions(shape.value); canvas.width = d[0]; canvas.height = d[1]; draw(); }; [title, subtitle, color, wave].forEach(n => n.addEventListener('input', draw));
-    const preview = k.btn('Preview my composition', safe(() => begin(false)), true), render = k.btn('Render my video', safe(() => begin(true))), test = k.btn('Try a three-second test tone', safe(() => loadAudio(new File([C.testWav()], 'synthetic-test-tone.wav', { type: 'audio/wav' }), 'test-tone'))), removeImage = k.btn('Use a solid background', () => { imageRevision++; imageLoading = false; if (imageUrl) URL.revokeObjectURL(imageUrl); imageUrl = null; image = null; imagePick.value = ''; draw(); }, true);
+    const preview = k.btn('Preview my composition', safe(() => begin(false)), true), render = k.btn('Render my video', safe(() => begin(true))), test = k.btn('Try a three-second test tone', safe(() => loadAudio(new File([C.testWav()], 'synthetic-test-tone.wav', { type: 'audio/wav' }), 'test-tone'))), removeImage = k.btn('Use a solid background', () => { imageRevision++; imageLoading = false; if (imageUrl) URL.revokeObjectURL(imageUrl); imageUrl = null; image = null; imagePick.value = ''; artwork.textContent = ''; draw(); }, true);
     activeControls = [audioPick, imagePick, title, subtitle, shape, color, wave, start, end, preview, render, test, removeImage, consent];
-    k.panel('Put your audio in view', [note('Make a video from your own audio, a still image or a solid background, and a moving waveform. Your source files stay in this browser. Audio up to 64 MiB; exported clips up to ten minutes.'), audioPick, details, audio, E('details', {}, [E('summary', { text: 'Check browser export without choosing a personal file' }), note('This creates a clearly labeled synthetic tone on this device. It is not a public recording.'), test])]);
-    k.panel('Your composition', [field('Title', title), field('Subtitle or credit', subtitle), field('Shape', shape), imagePick, removeImage, field('Background color', color), E('label', {}, [wave, E('span', { text: ' Show the audio waveform' })]), canvas]);
-    k.panel('Preview and keep', [field('Start in seconds', start), field('End in seconds', end), E('label', {}, [consent, E('span', { text: ' I have permission to use the selected audio and image in this video.' })]), note('Recording happens in real time. The available browser encoder determines WebM or MP4; no format is relabeled. Stay on this page until the video is ready.'), preview, render, k.btn('Cancel playback or export', cancel, true), progress, status, result]);
+    const fields = (...items) => E('div', { class: 'av-fields' }, items);
+    const actions = (...items) => E('div', { class: 'actions' }, items);
+    const check = (input, label) => E('label', { class: 'av-check' }, [input, E('span', { text: label })]);
+    k.panel('Your audio', [
+      dropZone(audioPick, 'audio', 'MP3, WAV or other supported audio up to 64 MiB', loadAudio),
+      details, audio,
+      E('details', {}, [
+        E('summary', { text: 'Check browser export without choosing a personal file' }),
+        note('Use a three-second tone made on this device. It replaces the current audio and title.'), test
+      ])
+    ]);
+    k.panel('Your video', [
+      fields(field('Title', title), field('Subtitle or credit', subtitle)),
+      fields(field('Video shape', shape), field('Background color', color)),
+      dropZone(imagePick, 'artwork', 'Optional PNG, JPEG or WebP up to 12 MiB and 16 megapixels', loadImage),
+      artwork, actions(removeImage, check(wave, 'Show the audio waveform')), canvas
+    ]);
+    k.panel('Preview and save', [
+      fields(field('Start in seconds', start), field('End in seconds', end)),
+      check(consent, 'I have permission to use the selected audio and image in this video.'),
+      note('Keep this tab visible while rendering. A ten-minute clip takes ten minutes. Save up to 128 MiB as WebM or MP4, depending on your browser.'),
+      actions(preview, render, k.btn('Cancel playback or export', cancel, true)), progress, status, result
+    ]);
     document.addEventListener('visibilitychange', () => { if (document.hidden && busy) cancel('The page was hidden. Playback or export was cancelled; keep this page visible and try again.'); });
     g.addEventListener('pagehide', () => { disposed = true; revision++; operation++; imageRevision++; stopPlayback(); if (capture) capture.cancel(); [audioUrl, imageUrl, outputUrl].filter(Boolean).forEach(u => URL.revokeObjectURL(u)); audio.removeAttribute('src'); audio.load(); if (destination) destination.stream.getTracks().forEach(t => t.stop()); if (ac) ac.close().catch(() => {}); }, { once: true });
     draw();

@@ -8,12 +8,10 @@
     byId('home').hidden=true;
     byId('page').hidden=false;
     document.body.dataset.tool=item.id;
-    document.title=item.name+' · DarbyTools';
+    document.title=item.name+' · Darby Tools';
     byId('pname').textContent=item.name;
     byId('psum').textContent=item.summary;
     byId('pstays').textContent='Your work stays on this device unless you share it or open another site.';
-    byId('toolStatus').textContent=item.readiness_label;
-    byId('toolStatus').dataset.state=item.readiness;
     const module=document.createElement('script');
     module.src=item.implementation.module;
     module.onerror=()=>{byId('tool').textContent='Unable to load this tool. Try reloading the page.'};
@@ -26,6 +24,11 @@
   addEventListener('hashchange',route);
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href="#looks"]');
-    if(a){e.preventDefault();byId('looks').scrollIntoView();}
+    if(!a)return;
+    e.preventDefault();
+    const heading=byId('looksTitle')||byId('looks');
+    heading.tabIndex=-1;
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start'});
   });
 })();
