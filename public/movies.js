@@ -237,16 +237,43 @@
     return Math.abs(n).toFixed(4) + '°' + (axis === 'x' ? (n < 0 ? 'W' : 'E') : n < 0 ? 'S' : 'N');
   }
 
-  function flightFrame(ctx, clip, time) {
-    const {width: w, height: h} = ctx.canvas;
-    const {pts, total, west, east, north, south, ratio} = clip.route;
-    const k = Math.min(w, h) / 720;
-    const d = smooth(time) * total;
+  function flightPosition({pts,total}, time, stopIndex) {
+    const d = stopIndex == null ? smooth(time) * total : pts[stopIndex].dist;
     let i = 1;
     while (i < pts.length - 1 && (pts[i].dist < d || pts[i].dist === pts[i - 1].dist)) i++;
     const a = pts[i - 1], b = pts[i];
     const f = b.dist === a.dist ? 1 : clamp((d - a.dist) / (b.dist - a.dist));
     const x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f;
+    const index = stopIndex ?? (f < .5 ? i - 1 : i);
+    const here = pts[index];
+    return {i, d, x, y, here, index, pointName:here.name || 'Point ' + (index + 1)};
+  }
+
+  // Invert the eased distance curve. Keep the original point index for ties.
+  function stopTime(fraction) {
+    if (fraction === 0 || fraction === 1) return fraction;
+    return .5 - Math.sin(Math.asin(1 - 2 * fraction) / 3);
+  }
+
+  function routeCaptions(clip) {
+    // Match film.js frame timestamps, including the endpoint on the final frame.
+    const frames = clip.duration * 12, cues = [];
+    for (let j = 0; j < frames; j++) {
+      const {pointName} = flightPosition(clip.route, j / (frames - 1));
+      const b = Math.round((j + 1) * 1000 / 12);
+      const last = cues.at(-1);
+      if (last?.text === pointName) last.b = b;
+      else cues.push({a:last?.b || 0, b, text:wording(pointName)});
+    }
+    if (cues.length > 300) throw Error('Use fewer waypoint labels. Captions supports up to 300 cues.');
+    return schedule(cues,clip.duration * 1000);
+  }
+
+  function flightFrame(ctx, clip, time, stopIndex) {
+    const {width: w, height: h} = ctx.canvas;
+    const {pts, total, west, east, north, south, ratio} = clip.route;
+    const k = Math.min(w, h) / 720;
+    const {i,d,x,y,here,pointName} = flightPosition(clip.route,time,stopIndex);
     const middleX = (west + east) / 2, middleY = (south + north) / 2;
     const track = clip.follow ? smooth(Math.min(1, time * 6, (1 - time) * 6)) : 0;
     const zoom = 1 + track * 1.4;
@@ -300,8 +327,6 @@
       disk(ctx, px(p.x), py(p.y), 8 * k, ink);
       disk(ctx, px(p.x), py(p.y), 5 * k, p.dist <= d ? gold : paper);
     }
-    const here = f < .5 ? a : b;
-    const pointName = here.name || (f < .5 ? 'Point ' + i : 'Point ' + (i + 1));
     const tagWidth = Math.min(w * .53, Math.max(128 * k, pointName.length * 15 * k + 40 * k));
     const tagX = Math.max(margin, Math.min(w - margin - tagWidth, px(here.x) - tagWidth / 2));
     const tagY = Math.max(h * .17 + 3, Math.min(h * .81 - 54 * k, py(here.y) - 80 * k));
@@ -503,6 +528,27 @@
       type:'range',min:0,max:1000,value:0,'data-skip':true
     });
     const counter = el('span', {class:'hint'});
+    const jump = field('route-stop','Jump to waypoint',{
+      type:'select','data-skip':true,
+      hint:'Inspect a stop without playing the movie. Preview and render always start at the beginning.'
+    });
+    const position = el('p',{class:'hint',id:'route-position'});
+    const cueNote = el('p',{class:'hint',role:'status'});
+    const saveLabels = button('Save waypoint WebVTT',() => {
+      if (!clip || cancel || pending) return;
+      try {
+        const cues = routeCaptions(clip);
+        ui.download('flyover-waypoints.vtt',subtitleText(cues,true),'text/vtt;charset=utf-8');
+        say(cueNote,'Saved ' + cues.length + ' cues. Review short labels and timing in Captions.');
+      } catch (err) { say(cueNote,err.message,true); }
+    },true);
+    jump.addEventListener('change',() => {
+      if (!clip || cancel || pending || jump.value === '') return;
+      const index = Number(jump.value);
+      const t = stopTime(clip.route.pts[index].dist / clip.route.total);
+      flightFrame(ctx,clip,t,index);
+      scrub(t,index);
+    });
     const preview = button('Preview', () => play(false), true);
     const render = button('Render video', () => play(true));
     const stop = button('Stop', () => cancel?.(), true);
@@ -518,15 +564,24 @@
       soundtrack.group,removeSound,
       hint(fly ? 'The map is schematic. Distance estimates sum spherical segments. Use a route source you can share.'
         : 'Use media you have permission to share. A saved project keeps settings only. Reselect files in the desired order when reopening.'));
-    panel('Preview and save',canvas,seek.group,actions(counter),actions(render,preview,stop),report,
+    panel('Preview and save',canvas,fly && jump.group,seek.group,actions(counter),fly && position,
+      actions(render,preview,stop),report,
+      fly && el('div',{class:'stack'},actions(saveLabels),
+        hint('Save a separate subtitle file with the nearest waypoint names. Timing follows the 12 fps export. Fast stops may be skipped. Check real-time recordings separately.'),cueNote),
       hint('Keep this tab visible. Rendering may take longer than playback. Maximum 90 seconds or 64 MiB. Your browser chooses WebM or MP4.'));
 
     let slides = [], clip, pending = false, revision = 0, cancel = null, savedUrl;
     const paint = t => (fly ? flightFrame : pictureFrame)(ctx, clip, t);
-    function scrub(t) {
+    function scrub(t,stopIndex) {
       seek.value = Math.round(t * 1000);
       counter.textContent = seconds(t * clip.duration) + ' / ' + seconds(clip.duration) + ' · ' + canvas.width + ' × ' + canvas.height;
-      seek.setAttribute('aria-valuetext',counter.textContent);
+      if (fly) {
+        const {pointName,x,y,d} = flightPosition(clip.route,t,stopIndex);
+        jump.value = stopIndex == null ? '' : String(stopIndex);
+        position.textContent = 'Nearest waypoint along route: ' + pointName + ' · ' +
+          coord(y,'y') + ' ' + coord(x,'x') + ' · ' + km(d) + ' of ' + km(clip.route.total);
+      }
+      seek.setAttribute('aria-valuetext',counter.textContent + (fly ? ' · ' + position.textContent : ''));
     }
     function releaseVideo() {
       if (!savedUrl) return;
@@ -541,6 +596,7 @@
       for (const ctl of root.querySelectorAll('input,select,textarea,button')) ctl.disabled = Boolean(cancel || pending);
       stop.disabled = !cancel;
       seek.disabled = preview.disabled = render.disabled = Boolean(cancel || pending || !clip);
+      jump.disabled = saveLabels.disabled = seek.disabled;
       removeSound.hidden = !soundtrack.files.length;
     }
     function placeholder(text) {
@@ -555,6 +611,12 @@
       clip = null;
       say(report,'');
       seek.value = 0;
+      seek.removeAttribute('aria-valuetext');
+      if (fly) {
+        position.textContent = '';
+        say(cueNote,'');
+        jump.replaceChildren(new Option('Choose a waypoint',''));
+      }
       let [w,h] = shape.value === 'wide' ? [1280,720] : shape.value === 'tall' ? [720,1280] : [900,900];
       if (resolution.value === 'small') {w /= 2; h /= 2;}
       canvas.width = w;
@@ -573,6 +635,11 @@
         const route = fly ? routeData(locations.value) : null;
         clip = {title:title.value.trim(),credit:credit.value.trim(),sound,duration,route,slides,
           layer:fly ? null : rect(w,h),follow:style.value==='follow',crop:style.value==='fill'};
+        if (fly) jump.append(...route.pts.map((point,index) => {
+          const ms = Math.round(duration * 1000 * stopTime(point.dist / route.total));
+          return new Option((index + 1) + '. ' + (point.name || 'Unnamed') + ' · ' +
+            stamp(ms).slice(3) + ' · ' + km(point.dist),String(index));
+        }));
         paint(0);
         scrub(0);
         say(report,fly ? route.pts.length + ' points · approximately ' + km(route.total) : slides.length + (slides.length === 1 ? ' picture' : ' pictures') + ' · ' + duration + ' seconds');
