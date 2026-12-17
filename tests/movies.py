@@ -262,6 +262,31 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as scratch:
     with p.expect_download() as export:
         click('Save WebVTT')
     assert Path(export.value.path()).read_bytes() == vtt
+    # Correct a route label without re-rendering or sharing the movie.
+    p.get_by_text('Split or merge captions',exact=True).click()
+    p.fill('#cue-text','Bridge crossing')
+    p.fill('#cue-time','1.000')
+    click('Split caption')
+    assert p.input_value('#cue-text') == 'crossing'
+    assert p.locator('#workspace video').evaluate('v=>v.textTracks[0].cues.length') == 4
+    with p.expect_download() as event:
+        click('Save SRT')
+    edited = Path(event.value.path()).read_bytes()
+    assert b'00:00:00,667 --> 00:00:01,000\nBridge' in edited
+    assert b'00:00:01,000 --> 00:00:01,333\ncrossing' in edited
+    p.locator('#project summary').click()
+    with p.expect_download() as event:
+        click('Save project')
+    stored = Path(event.value.path()).read_bytes()
+    click('Undo split or merge')
+    expect(p.locator('#cue-choice option')).to_have_count(3)
+    p.set_input_files('#open-project',{'name':'edit.json','mimeType':'application/json','buffer':stored})
+    expect(p.locator('#project-status')).to_contain_text('Project opened')
+    expect(p.locator('#workspace video')).to_be_hidden()
+    expect(command('Undo split or merge')).to_be_disabled()
+    with p.expect_download() as event:
+        click('Save SRT')
+    assert Path(event.value.path()).read_bytes() == edited
     assert not outside and not errors, (outside, errors)
     browser.close()
     print('Local movie tests passed with synthetic inputs and no external requests.')
