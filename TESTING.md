@@ -18,6 +18,8 @@ Run the commands in [README.md](README.md) with Python assertions enabled. Tests
 | Test files in tests/ | What the checks exercise |
 | --- | --- |
 | catalog.cjs, projects.py, everyday_projects.py | Compare the generated cards and JSON index. Save and reopen the workshop defaults and six everyday project types. Exclude file controls, permission prompts and transient data. |
+| finder.py | Look up every exact name, common task descriptions and misspellings. Check keyboard confirmation for suggestions, favorites, categories, mobile widths, offline behavior and the static fallback. |
+| handoff.py | Confirm the edited WAV in the destination, compare bytes and render a video. Test cancellation, expiry, wrong tabs, user activation, popup blocking and direct-file fallback. |
 | kokeshi.py | Compare eight permissions under synthetic profiles. Verify mixed changes, unknown choices, printed text, report exports, saved projects, the 8 KiB profile limit, invalid encodings and escaped duplicate keys. No agent or outside requests are required. |
 | reading_files.py | Check editable and rejected projects, exact duplicate hashes, photo lists, flash card retries, reading pace and local voice choice. |
 | home.py, family.py, listening.py | Scale quantities, preserve logs, check dates, restore family charts, mask map exports, change chapters, resume a bookmark, stop speech and test timers. |

@@ -14,7 +14,7 @@ Open [DarbyTools on your computer](http://127.0.0.1:8765/). Stop the server with
 
 ## Find a tool
 
-The catalog uses the Darby Tools wordmark and dark palette, with a searchable card for each task. Search by name or try “meal plan”, “remove pauses” or “CSV”. Enter opens a single match or moves focus to the first of several results. Escape clears the search. All cards are links even with JavaScript off. The tools themselves need JavaScript.
+The catalog uses the Darby Tools wordmark and dark palette, with a searchable card for each task. Search by name or try “meal plan”, “remove pauses” or “CSV”. Enter opens a single literal match or moves focus to the first of several results. If the words do not match a card directly, the catalog tries common phrases and spelling variations locally. Try “remove background hum” or “check what my agent can do”. Enter focuses a suggestion so you can review it before opening. The catalog keeps no query history. Escape clears the search. All cards are links even with JavaScript off. The tools themselves need JavaScript.
 
 For Audio to Video, drag an audio file onto the first area or use **Choose audio**. Add optional artwork from the same device, choose a shape, preview the clip and save the rendered video. The creator tools offer alternate color palettes including high contrast.
 
@@ -54,9 +54,11 @@ Keep the tab visible while recording. Stop or cancel before leaving. Use media y
 
 ## Try a workflow
 
-1. Open **Level My Audio** and choose **Try example**. Adjust the level and save the WAV. In **Audio to Video**, choose your WAV, add artwork and render a video. Add a separate subtitle file with **Captions**.
+1. Open **Level My Audio** and choose **Try example**. Choose **Level my audio**, then **Open in Audio to Video**. Keep the first tab open. In the new tab choose **Use edited WAV** within two minutes. Add artwork and render a video. Add a separate subtitle file with **Captions**.
 2. Use **Lesson Handout** to prepare a vocabulary activity, then open **Study Cards** with your own question and answer pairs. Practice only the ones you missed.
 3. Open **Garden Notes**, log a planting and save the project. Reopen it later to add an observation and download an updated report.
+
+The same handoff is available in eight audio editors including Clip Cutter and Noise Cleaner. It sends the edited WAV in memory after you accept it, without saving audio in a project, URL or browser storage. Changing the edit cancels a pending transfer. Keep a copy with **Save WAV**. If the browser blocks the new tab, you open the files directly from disk, or the site changes the page paths, save the WAV and choose it manually in Audio to Video.
 
 ## Review an agent’s access with Kokeshi
 
@@ -180,6 +182,8 @@ python3 tests/everyday.py public/everyday --width 1300
 python3 tests/everyday.py public/everyday --width 390
 python3 tests/compare.py
 python3 tests/creator_controls.py
+python3 tests/finder.py
+python3 tests/handoff.py
 python3 tests/routes.py --media
 for suite in everyday_projects projects kokeshi reading_files home family planning writing production recordings music player listening captions science experiments voice movies
 do
