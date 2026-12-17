@@ -499,6 +499,14 @@
       "project": "darby-tools/1"
     },
     {
+      "id": "kokeshi",
+      "name": "Kokeshi",
+      "category": "Privacy",
+      "description": "Compare what an AI agent can do now with the access it wants next. Save a private review.",
+      "href": "workshop.html#kokeshi",
+      "project": "darby-tools/1"
+    },
+    {
       "id": "hold-still",
       "name": "Hold Still",
       "category": "Science",
