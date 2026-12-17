@@ -1,0 +1,178 @@
+{
+  "retrieved_utc": "2026-12-11T19:04:32.846458+00:00",
+  "css_source": "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap",
+  "license": "SIL Open Font License 1.1; complete notices included",
+  "fonts": [
+    {
+      "family": "Atkinson Hyperlegible Next",
+      "style": "normal",
+      "weight": "200",
+      "url": "https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP4cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGscKFt4tOOfV4ZmW3bLQhtA.ttf",
+      "name": "atkinson-hyperlegible-next-normal-200.ttf",
+      "bytes": 46664,
+      "sha256": "73aaaae292a1ce7d512d895839426c755f0d184a0153549638af9f0197fc6a60"
+    },
+    {
+      "family": "Atkinson Hyperlegible Next",
+      "style": "normal",
+      "weight": "300",
+      "url": "https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP4cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGscKFt4tOOfV4ZmW3srQhtA.ttf",
+      "name": "atkinson-hyperlegible-next-normal-300.ttf",
+      "bytes": 46668,
+      "sha256": "611b17e07f22da3347fb380b7ca47bd45507f4d02c192ba622700560e29c59e0"
+    },
+    {
+      "family": "Atkinson Hyperlegible Next",
+      "style": "normal",
+      "weight": "400",
+      "url": "https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP4cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGscKFt4tOOfV4ZmW37LQhtA.ttf",
+      "name": "atkinson-hyperlegible-next-normal-400.ttf",
+      "bytes": 46632,
+      "sha256": "833b4e79c549e3f407fecf03b5c9e6dbfb94a80c86f35fe4f12d32b5936eccba"
+    },
+    {
+      "family": "Atkinson Hyperlegible Next",
+      "style": "normal",
+      "weight": "500",
+      "url": "https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP4cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGscKFt4tOOfV4ZmW33rQhtA.ttf",
+      "name": "atkinson-hyperlegible-next-normal-500.ttf",
+      "bytes": 46616,
+      "sha256": "7436d5afb026b7cee13654676ac0be3894933da76f1aba8327213a5a58bcb0bd"
+    },
+    {
+      "family": "Atkinson Hyperlegible Next",
+      "style": "normal",
+      "weight": "600",
+      "url": "https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP4cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGscKFt4tOOfV4ZmW3MrMhtA.ttf",
+      "name": "atkinson-hyperlegible-next-normal-600.ttf",
+      "bytes": 46540,
+      "sha256": "b8ee2866e707e26b26aca96741b756cfda3e44b1ede220d8c986bd0bc6eaac6d"
+    },
+    {
+      "family": "Atkinson Hyperlegible Next",
+      "style": "normal",
+      "weight": "700",
+      "url": "https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP4cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGscKFt4tOOfV4ZmW3C7MhtA.ttf",
+      "name": "atkinson-hyperlegible-next-normal-700.ttf",
+      "bytes": 46528,
+      "sha256": "708c1182ee6d789bc9674e5eea52e9cfe814ad29bdfb55f3670a12e83dd0fb19"
+    },
+    {
+      "family": "Atkinson Hyperlegible Next",
+      "style": "normal",
+      "weight": "800",
+      "url": "https://fonts.gstatic.com/s/atkinsonhyperlegiblenext/v7/NaP4cYPdHfdVxJw0IfIP0lvYFqijb-UxCtm5_wdGscKFt4tOOfV4ZmW3bLMhtA.ttf",
+      "name": "atkinson-hyperlegible-next-normal-800.ttf",
+      "bytes": 46632,
+      "sha256": "8750f59bdc03e4b7c88c58dfe1967146c843cf4598faefdbb7accadf674abbaa"
+    },
+    {
+      "family": "Bodoni Moda",
+      "style": "italic",
+      "weight": "400",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT07PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbvZedvJtj-V7tIaZKMN4sQ.ttf",
+      "name": "bodoni-moda-italic-400.ttf",
+      "bytes": 47556,
+      "sha256": "04e9d8c1baad0a16a87663969fd26109c4a7796436264a71492c2477e9b76ff6"
+    },
+    {
+      "family": "Bodoni Moda",
+      "style": "italic",
+      "weight": "500",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT07PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbvZedvJtj-V7tIaZGsN4sQ.ttf",
+      "name": "bodoni-moda-italic-500.ttf",
+      "bytes": 47708,
+      "sha256": "6d96edce889d7c615f94aa14e94e76ad5dba0611a02ccd0a970efe91dabb0078"
+    },
+    {
+      "family": "Bodoni Moda",
+      "style": "italic",
+      "weight": "600",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT07PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbvZedvJtj-V7tIaZ9sR4sQ.ttf",
+      "name": "bodoni-moda-italic-600.ttf",
+      "bytes": 47784,
+      "sha256": "c3213e26e7cdeaeca64550ed56d70ac38ffc765f68942c55041211cc33ce8176"
+    },
+    {
+      "family": "Bodoni Moda",
+      "style": "italic",
+      "weight": "700",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT07PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbvZedvJtj-V7tIaZz8R4sQ.ttf",
+      "name": "bodoni-moda-italic-700.ttf",
+      "bytes": 47724,
+      "sha256": "09a2d3f581282a95444d98addbae3f8c1ef4700d580e53149e81ee7fc4ac014a"
+    },
+    {
+      "family": "Bodoni Moda",
+      "style": "italic",
+      "weight": "800",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT07PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbvZedvJtj-V7tIaZqMR4sQ.ttf",
+      "name": "bodoni-moda-italic-800.ttf",
+      "bytes": 47872,
+      "sha256": "15227c4f054e0bdf342473d7755f83d1afd22c86a594144cefbeb5c0b3a4c461"
+    },
+    {
+      "family": "Bodoni Moda",
+      "style": "italic",
+      "weight": "900",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT07PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbvZedvJtj-V7tIaZgcR4sQ.ttf",
+      "name": "bodoni-moda-italic-900.ttf",
+      "bytes": 47836,
+      "sha256": "f19bd68f7fb66c4997e9de6d757e0d5435ab1cc9edce2c634c96b0fe33ef93c6"
+    },
+    {
+      "family": "Bodoni Moda",
+      "style": "normal",
+      "weight": "400",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oU7awIA.ttf",
+      "name": "bodoni-moda-normal-400.ttf",
+      "bytes": 44752,
+      "sha256": "7bf8604bdeb63fe00278935c1a7e8595de56dfc053ab43581ca848ffd5ad11ba"
+    },
+    {
+      "family": "Bodoni Moda",
+      "style": "normal",
+      "weight": "500",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oXzawIA.ttf",
+      "name": "bodoni-moda-normal-500.ttf",
+      "bytes": 44844,
+      "sha256": "69122757d51ca7707766ac549a6fdf59184d766a2fd006dfc4025832e946e546"
+    },
+    {
+      "family": "Bodoni Moda",
+      "style": "normal",
+      "weight": "600",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oZDdwIA.ttf",
+      "name": "bodoni-moda-normal-600.ttf",
+      "bytes": 44880,
+      "sha256": "d82b1ebb07c1550f87993e7326a8e5168ab9a7dec8ed25f4aaa68ef72b5e95e9"
+    },
+    {
+      "family": "Bodoni Moda",
+      "style": "normal",
+      "weight": "700",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oandwIA.ttf",
+      "name": "bodoni-moda-normal-700.ttf",
+      "bytes": 44844,
+      "sha256": "b8d14dc4cf4c0d27a502f531403f5a5638bd5ee349ec11de4bf38a25435ecfc6"
+    },
+    {
+      "family": "Bodoni Moda",
+      "style": "normal",
+      "weight": "800",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oc7dwIA.ttf",
+      "name": "bodoni-moda-normal-800.ttf",
+      "bytes": 44928,
+      "sha256": "27fa7d84756f015c553ba28eaedc7a62a44d5a101b478a801a96d497c1937f49"
+    },
+    {
+      "family": "Bodoni Moda",
+      "style": "normal",
+      "weight": "900",
+      "url": "https://fonts.gstatic.com/s/bodonimoda/v28/aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oefdwIA.ttf",
+      "name": "bodoni-moda-normal-900.ttf",
+      "bytes": 44880,
+      "sha256": "204f55f6802adf6f6d7c2480d8566e611fe8f25bbe5d405459027d5c4029ae8a"
+    }
+  ]
+}
