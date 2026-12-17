@@ -1,0 +1,151 @@
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-next-normal-200.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-next-normal-300.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-next-normal-400.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-next-normal-500.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-next-normal-600.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-next-normal-700.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/atkinson-hyperlegible-next-normal-800.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-italic-400.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-italic-500.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-italic-600.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-italic-700.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-italic-800.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-italic-900.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-normal-400.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-normal-500.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-normal-600.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-normal-700.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-normal-800.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-normal-900.ttf) format('truetype');
+}

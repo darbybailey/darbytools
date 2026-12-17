@@ -1,0 +1,8 @@
+/* Functional additions only. The visual system is the supplied suite.css. */
+[hidden]{display:none!important}
+.foot{gap:1rem;flex-wrap:wrap}
+.foot nav{font-size:.9rem}
+#toolStatus{color:var(--pollen)}
+#toolStatus[data-state="connection_required"]{color:var(--lilac)}
+#tool canvas,#tool video,#tool svg{max-width:100%}
+#tool audio{max-width:100%;width:100%}
