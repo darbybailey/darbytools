@@ -6,7 +6,8 @@ const tools=[
  ['ask-my-files',73,"Ask My Files","Find a passage in your notes, CSV or Markdown files, with the source beside it.","Files","M14 19H3V3h11l4 4v2M7 8h5M7 12h2M19 15a4 4 0 1 1-8 0a4 4 0 1 1 8 0M18 18l4 4"],
  ['volunteer-schedule',62,"Volunteer Schedule","Rotate duties across a group and draft one reminder for each person.","Community","M4 5h16v16H4zM8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"],
  ['bulletin-maker',61,"Bulletin Maker","Enter announcements once for a printable bulletin and a script to read aloud.","Community","M4 3h16v18H4zM8 7h8M8 11h3v5H8zM14 11h2M14 15h2"],
- ['trim-silence',2,"Trim the Silence","Shorten long pauses in a recording, listen back and save a new WAV file.","Audio","M2 11v2M5 8v8M8 3v18M11 7v10M14 11v2M17 6v12M20 8v8M23 11v2"]
+ ['trim-silence',2,"Trim the Silence","Shorten long pauses in a recording, listen back and save a new WAV file.","Audio","M2 11v2M5 8v8M8 3v18M11 7v10M14 11v2M17 6v12M20 8v8M23 11v2"],
+ ['resume-helper',81,"Resume Helper","Add a resume and a job description. The tailored resume output is coming soon.","Personal","M6 3h9l3 3v15H6zM9 10h6M9 13h6M9 16h4"]
 ];
 const defs=new Map(), remembered=new Map(), times=new Map();
 let key='',version=0,media=[];
