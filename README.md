@@ -1,6 +1,6 @@
 # DarbyTools
 
-**Take an hour back.** Eleven small tools for files, schedules, announcements and recordings. Choose a task, check the result, then save what you need. The browser processes your files locally. You can run the complete site on your computer without an account, an AI service or a build step.
+**Take an hour back.** Twelve small tools for files, schedules, announcements and recordings. Choose a task, check the result, then save what you need. The browser processes your files locally. You can run the complete site on your computer without an account, an AI service or a build step.
 
 ## Start locally
 
@@ -23,6 +23,7 @@ Open [DarbyTools on your computer](http://127.0.0.1:8765/). Stop the server with
 | [This Week’s Food](public/everyday/index.html#this-weeks-food) | Rotate five or seven dinners and merge repeated ingredients. | Counts ingredient mentions. Check quantities yourself. |
 | [Bulletin Maker](public/everyday/index.html#bulletin-maker) | Edit a print bulletin and a script to read aloud. | Both versions are text. Save edits before leaving. |
 | [Volunteer Schedule](public/everyday/index.html#volunteer-schedule) | Assign shifts and review individual reminder drafts. | Check availability and conflicts. Send messages yourself. |
+| [Resume Helper](public/everyday/index.html#resume-helper) | Paste a resume or choose a text file, then paste a job description. | Optimization is coming soon. Plain text only for now. Nothing is sent to an AI service. |
 
 ## Creator previews
 

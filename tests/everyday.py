@@ -1,4 +1,4 @@
-"""Run synthetic browser checks against the six-tool static pilot.
+"""Run synthetic browser checks against the seven-tool static pilot.
 
 Python 3.10+, Playwright and Chromium are required.
 Example: CHROMIUM=/path/to/chromium python3 tests/everyday.py public/everyday --output checked.json
@@ -57,7 +57,8 @@ class StaticPilot(SimpleHTTPRequestHandler):
 
 records, problems = [], []
 ids = {49: 'this-weeks-food', 51: 'phone-call-helper', 61: 'bulletin-maker',
-       62: 'volunteer-schedule', 73: 'ask-my-files', 2: 'trim-silence'}
+       62: 'volunteer-schedule', 73: 'ask-my-files', 2: 'trim-silence',
+       81: 'resume-helper'}
 
 
 def restrict(route):
@@ -333,6 +334,24 @@ def trim():
     record(2, 'A continuous 2-second tone without pauses remained intact.', 'One synthetic signal level.')
 
 
+def resume():
+    open_tool(81)
+    assert page.locator('#resume-file').count()
+    assert page.locator('#resume').count()
+    assert page.locator('#job').count()
+    assert 'Coming soon' in body()
+    btn('Prepare my resume')
+    assert not page.locator('#resume-output').input_value()
+    assert 'Paste a resume' in body()
+    page.locator('#resume').fill('Jordan Hale\nSupport specialist')
+    btn('Prepare my resume')
+    assert 'Paste the job description' in body()
+    page.locator('#job').fill('Need a support specialist who writes clearly.')
+    btn('Prepare my resume')
+    assert 'coming soon' in page.locator('#resume-output').input_value().lower()
+    record(81, 'Opened Resume Helper, required a resume and a job description, and showed the coming-soon output.', 'No AI rewrite. Plain-text inputs only.')
+
+
 def clear_session():
     assert re.search(r'\b18\b', page.locator('#meter').inner_text())
     page.locator('#erase').click()
@@ -361,7 +380,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), StaticPilot) as server:
         page.on('dialog', lambda d: d.accept())
         page.goto(url)
         for i, run in [(49, food), (51, phone), (61, bulletin), (62, volunteers),
-                       (73, files), (2, trim), (25, clear_session)]:
+                       (73, files), (2, trim), (81, resume), (25, clear_session)]:
             try:
                 run()
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')

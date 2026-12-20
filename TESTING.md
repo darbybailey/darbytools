@@ -4,8 +4,8 @@ Run the commands in [README.md](README.md) with Python assertions enabled. Tests
 
 | Area | Local check | Result in Chromium or Node |
 | --- | --- | --- |
-| Static site | Serve under a URL prefix on loopback and reject outside requests. Search for CSV, open all eleven pages, return home, check the Audio to Video shortcut and compare the extension download with the served bytes. | Passed |
-| Everyday forms and files | Fourteen checks at each of 320, 390 and 1300 pixels. Include multiple text-file queries, six-meal rotation, duplicate volunteer names, separate bulletin edits, text export and clearing the session. | Passed |
+| Static site | Serve under a URL prefix on loopback and reject outside requests. Search for CSV, open all twelve pages, return home, check the Audio to Video shortcut and compare the extension download with the served bytes. | Passed |
+| Everyday forms and files | Fifteen checks at each of 320, 390 and 1300 pixels. Include multiple text-file queries, six-meal rotation, duplicate volunteer names, separate bulletin edits, text export, the Resume Helper coming-soon layout and clearing the session. | Passed |
 | Trim the Silence | Included in those fourteen checks. Reject invalid audio and excessive sizes. Preserve continuous audio, channel count and tones on each side of a quiet gap. | Passed |
 | CSV | Select fictional examples, match records by ID, reject invalid inputs, check the output hashes and inspect the exported report. | Passed |
 | Creator code | Seven suites covering capture limits, UI transitions, late permission handling, cleanup, recording failures and extension scope. | 77 checks passed |

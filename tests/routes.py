@@ -32,7 +32,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
     p.on('response',lambda r:problems.append(str(r.status)+' '+r.url) if r.status>=400 else None)
     p.goto(site)
     cards=p.locator('.grid a')
-    assert cards.count()==11
+    assert cards.count()==12
     names=cards.locator('h3').all_text_contents()
     for width in (320,390,1280):
         p.set_viewport_size({'width':width,'height':850})
@@ -45,7 +45,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
             p.goto(site)
             cards.nth(i).click()
             print('Open', name, flush=True)
-            if i<7:
+            if i<8:
                 p.wait_for_selector('#results' if name=='What Changed?' else '#root > *')
                 assert name in p.locator('body').inner_text()
             else:
@@ -108,4 +108,4 @@ with ThreadingHTTPServer(('127.0.0.1',0),Static) as server, sync_playwright() as
     server.shutdown()
 if problems:
     raise SystemExit('\n'.join(problems))
-print('All 11 routes opened. Search, navigation and extension archive passed. No external requests.')
+print('All 12 routes opened. Search, navigation and extension archive passed. No external requests.')
